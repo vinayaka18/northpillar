@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Cases, Contact, Faq, Footer, Hero, Nav, Pillar, Process, Services, Work } from './components/Sections'
+import { Cases, Contact, Faq, Footer, Hero, Nav, Process, Services, Work } from './components/Sections'
 
 /** Fade blocks in as they scroll into view, with a small stagger inside each group. */
 function useReveal() {
@@ -31,7 +31,6 @@ export default function App() {
       <a className="skip" href="#main">Skip to content</a>
       <Nav />
       <main id="main" className="page">
-        <Pillar />
         <Hero />
         <Work />
         <Services />

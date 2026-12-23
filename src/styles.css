@@ -4,8 +4,8 @@
    This edition is black and white only: Brass is swapped for --accent (white).
    Type:  Headings Poppins 700, sentence case · Body Figtree 400, 18/28
 
-   Layout idea: a hairline "pillar" (the upright shared by N and P) runs down
-   the page at --pillar-x. Section numbers sit to its left, content to its right.
+   Layout: centred and quiet. Each section opens with a small starred label
+   and a centred title; content sits in measured columns with room around it.
    ========================================================================== */
 
 :root {
@@ -29,8 +29,7 @@
 
   --max: 1320px;
   --pad: clamp(16px, 3vw, 40px);
-  --rail: 104px;          /* space left of the content */
-  --pillar-x: 72px;       /* pillar position inside the rail */
+  --gap-sec: clamp(128px, 15vw, 224px); /* space between sections */
   --ease: cubic-bezier(.2, .7, .2, 1);
   --np-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22140%22%20viewBox%3D%220%200%20100%20140%22%3E%3Cg%20fill%3D%22%232a2a2a%22%3E%3Cpath%20transform%3D%22translate%280%200%29%20scale%280.19167%29%22%20d%3D%22M190.88%2C59.31c5.68-.05%2C5.48-.04%2C7.15-.34%2C1.96-.35%2C4.21-1.18%2C5.8-2.15.21-.13.4-.23.43-.23.05%2C0%2C1.17-.81%2C1.64-1.19%2C1.91-1.54%2C3.49-3.52%2C4.6-5.75.65-1.31%2C1.17-3.01%2C1.51-4.94.14-.79.16-1.09.16-2.79%2C0-1.62-.02-2.05-.15-2.88-.16-1.07-.3-1.71-.5-2.39-.07-.24-.13-.46-.13-.49s-.14-.4-.3-.82c-.8-2.05-2.15-4.18-3.58-5.64-.96-.98-2.63-2.27-3.92-3.01-.41-.23-1.53-.76-1.87-.87-.09-.03-.42-.15-.71-.26-.48-.19-.91-.3-2.39-.66-.37-.09-.8-.16-2.21-.39-.69-.11-57.96-.12-58.08-.01-.12.12-.07%2C34.65.05%2C34.77.05.05%2C7.54.07%2C37.53.1%2C5.22%2C0%2C11.96-.01%2C14.98-.04ZM101.56%2C110.57c-.17-.1-2.7-2.69-3.72-3.8-.26-.28-.87-.93-1.36-1.44-1.25-1.3-2.87-3.02-3.78-4.01-.43-.47-1.29-1.37-1.91-2.01-.62-.64-1.48-1.54-1.91-2.01-.43-.47-1.45-1.56-2.28-2.42-.83-.86-1.78-1.87-2.11-2.23-.33-.36-.99-1.07-1.46-1.57-.47-.5-1.26-1.35-1.77-1.89s-1.23-1.31-1.6-1.7c-1.72-1.82-2.78-2.95-3.35-3.58-.34-.38-.67-.73-.74-.78-.12-.1-.68-.69-2.55-2.72-.43-.47-1-1.07-1.26-1.33-.26-.26-.72-.75-1.02-1.09-.3-.33-1.08-1.18-1.73-1.87-.66-.69-1.48-1.58-1.84-1.97-.58-.64-.87-.96-1.91-2.08-.17-.19-.56-.61-.85-.93-.3-.33-1.14-1.23-1.87-2-.73-.78-1.63-1.75-2-2.17-.37-.41-1.18-1.29-1.81-1.94-.63-.66-1.32-1.39-1.54-1.63-.59-.65-2.82-3.06-3.61-3.88-.38-.39-.8-.86-.95-1.02-.15-.17-.55-.6-.89-.95-1.72-1.8-3.19-3.35-3.55-3.74-.22-.24-.42-.46-.44-.48-.02-.02-.31-.33-.65-.68-.34-.36-1.07-1.12-1.64-1.7-.56-.58-1.18-1.22-1.36-1.43-.5-.56-1.98-2.14-3.07-3.26-.52-.54-1.27-1.33-1.67-1.75-.39-.41-1.39-1.47-2.21-2.33-.87-.92-1.54-1.57-1.6-1.56-.09.02-.1.48-.08%2C3.8%2C0%2C2.08.05%2C4.74.08%2C5.92.04%2C1.18.1%2C5.27.14%2C9.09.04%2C3.82.1%2C8.51.14%2C10.41.04%2C1.91.08%2C5.27.1%2C7.46.02%2C2.19.08%2C6.88.14%2C10.42.11%2C7.07.23%2C16.99.24%2C20.39v2.17s-.11.09-.11.09c-.09.07-3.75.09-18.11.09H.11s-.05-.15-.05-.15c-.08-.23-.07-88.28%2C0-88.45.07-.15%2C2.73-2.79%2C7.76-7.7%2C5.26-5.14%2C5.71-5.58%2C6.6-6.44.94-.9%2C3.22-3.13%2C5.79-5.65.86-.85%2C1.7-1.65%2C1.86-1.79l.29-.25h20.73l1.5%2C1.51c2.75%2C2.77%2C8.72%2C8.86%2C9.12%2C9.31.22.24.74.78%2C1.16%2C1.19.42.41%2C1.84%2C1.87%2C3.17%2C3.23%2C3.72%2C3.83%2C4.54%2C4.68%2C6.16%2C6.33.83.84%2C2.05%2C2.1%2C2.73%2C2.79.68.69%2C1.96%2C2.01%2C2.86%2C2.93%2C1.82%2C1.86%2C3.77%2C3.85%2C5.96%2C6.1.8.82%2C1.8%2C1.85%2C2.21%2C2.28.78.83%2C2.21%2C2.29%2C4.7%2C4.83.83.84%2C2.63%2C2.7%2C4.01%2C4.12%2C2.22%2C2.28%2C5.58%2C5.71%2C11.78%2C12.02%2C1.01%2C1.03%2C3.17%2C3.24%2C4.8%2C4.9%2C1.63%2C1.67%2C3.71%2C3.8%2C4.63%2C4.73.92.94%2C2.1%2C2.15%2C2.62%2C2.69.52.54%2C1.76%2C1.81%2C2.76%2C2.83.99%2C1.01%2C2.8%2C2.86%2C4.02%2C4.12%2C2.65%2C2.73%2C4.46%2C4.58%2C5.29%2C5.41.34.34%2C1.8%2C1.84%2C3.26%2C3.33%2C2.61%2C2.69%2C4.99%2C5.11%2C8.57%2C8.73%2C1.01%2C1.02%2C2.22%2C2.24%2C2.69%2C2.71.48.49.89.85.95.84.09-.02.11-.48.12-3.91l.02-3.89-1.17-1.18c-1.21-1.21-5.11-5.21-7.03-7.2-.6-.62-1.3-1.34-1.56-1.6-.26-.26-1.2-1.23-2.08-2.14-.88-.92-1.89-1.96-2.25-2.31-.36-.36-1.17-1.18-1.8-1.84-.63-.66-2.1-2.17-3.26-3.37-3.73-3.83-4.41-4.54-5.45-5.62-1.08-1.11-5.14-5.3-7.05-7.25-.62-.63-1.56-1.6-2.08-2.14-.52-.54-2.4-2.49-4.18-4.32-1.78-1.84-3.57-3.69-3.98-4.12-.41-.43-1.53-1.58-2.49-2.55-.97-.98-2.14-2.18-2.6-2.67-.84-.9-2.7-2.83-6.54-6.76-1.11-1.14-2.12-2.2-2.24-2.35-.11-.15-.45-.5-.74-.78-.29-.28-1.03-1.03-1.65-1.67-.62-.63-1.82-1.88-2.69-2.76-1.89-1.93-6.13-6.32-7.35-7.61-.48-.51-1.33-1.39-1.87-1.95-.55-.56-1.53-1.59-2.18-2.28s-1.71-1.79-2.34-2.45c-1.58-1.62-2.96-3.04-3.65-3.78-.91-.96-3.67-3.84-4.87-5.07-.6-.62-1.39-1.47-1.76-1.89-.37-.42-.76-.83-.87-.91-.22-.16-.26-.3-.09-.36.06-.02%2C3.79-.04%2C8.28-.04h8.18l.48.49c.26.27.86.89%2C1.33%2C1.38.89.93%2C1.94%2C2.02%2C4.15%2C4.29%2C2.5%2C2.56%2C3.65%2C3.75%2C5.62%2C5.79%2C1.09%2C1.12%2C2.94%2C3.04%2C4.12%2C4.25%2C1.18%2C1.21%2C2.65%2C2.73%2C3.27%2C3.37.62.64%2C1.75%2C1.81%2C2.52%2C2.59.77.79%2C1.69%2C1.74%2C2.04%2C2.11.69.73%2C2.8%2C2.88%2C7.12%2C7.25%2C1.5%2C1.52%2C3.41%2C3.45%2C4.25%2C4.31.84.85%2C1.55%2C1.55%2C1.59%2C1.55.03%2C0%2C.07-.04.09-.08.04-.1.14-7.41.23-16.15.04-3.56.1-8.71.14-11.44.04-2.73.07-5.97.07-7.19%2C0-1.81.02-2.24.1-2.35l.1-.13h96.66l1.09.12c3.67.41%2C4.01.47%2C6.13.94%2C1.32.29%2C2.92.71%2C3.04.78.04.02.17.07.28.1.26.07%2C1.03.34%2C1.54.54.21.08.5.19.65.24.15.05.35.14.45.2.1.05.22.1.26.1.1%2C0%2C2.19%2C1.03%2C2.94%2C1.45%2C1.83%2C1.02%2C3.87%2C2.36%2C5.1%2C3.34%2C2.15%2C1.74%2C4.35%2C3.83%2C5.69%2C5.42.65.77%2C1.81%2C2.23%2C2.11%2C2.66%2C2.4%2C3.37%2C4.44%2C7.44%2C5.55%2C11.03.07.24.18.58.23.75.05.17.14.44.19.61.59%2C1.81%2C1.24%2C4.97%2C1.6%2C7.8.53%2C4.13.41%2C9.19-.3%2C12.9-.17.87-.38%2C1.91-.45%2C2.21-.04.15-.1.39-.13.54-.07.29-.15.56-.64%2C2.14-.34%2C1.08-.55%2C1.73-.65%2C1.94-.03.07-.14.35-.24.61-.1.26-.23.62-.31.78-.57%2C1.35-.8%2C1.88-1.08%2C2.42-.47.93-.83%2C1.62-.9%2C1.73-.03.06-.25.44-.48.85-.44.77-.6%2C1.03-1.69%2C2.69-1.23%2C1.88-2.58%2C3.57-4.21%2C5.28-2.06%2C2.16-3.81%2C3.71-5.8%2C5.11-.22.15-.6.42-.86.61-.47.34-.95.65-1.4.92-.13.08-.32.19-.42.26-.19.13-1.19.72-1.52.91-.29.17-2.32%2C1.17-2.7%2C1.35-.18.08-.45.2-.61.28-.16.07-.52.23-.8.35-.28.12-.61.26-.72.31-.12.05-.24.1-.27.1-.03%2C0-.17.06-.33.13-.15.07-.39.16-.52.21-.69.24-1.45.48-1.94.62-.3.08-.67.2-.82.25-.48.16-2.45.63-3.54.83-1.74.33-3.91.6-5.58.69-.69.04-7.76.07-17.54.07h-16.38l-.09.11c-.08.1-.09%2C2.26-.09%2C13.57v13.45l-.18.08c-.14.07-6.84.09-32.4.1l-32.22.02-.18-.11Z%22/%3E%3Cpath%20transform%3D%22translate%2850%2070%29%20scale%280.19167%29%22%20d%3D%22M190.88%2C59.31c5.68-.05%2C5.48-.04%2C7.15-.34%2C1.96-.35%2C4.21-1.18%2C5.8-2.15.21-.13.4-.23.43-.23.05%2C0%2C1.17-.81%2C1.64-1.19%2C1.91-1.54%2C3.49-3.52%2C4.6-5.75.65-1.31%2C1.17-3.01%2C1.51-4.94.14-.79.16-1.09.16-2.79%2C0-1.62-.02-2.05-.15-2.88-.16-1.07-.3-1.71-.5-2.39-.07-.24-.13-.46-.13-.49s-.14-.4-.3-.82c-.8-2.05-2.15-4.18-3.58-5.64-.96-.98-2.63-2.27-3.92-3.01-.41-.23-1.53-.76-1.87-.87-.09-.03-.42-.15-.71-.26-.48-.19-.91-.3-2.39-.66-.37-.09-.8-.16-2.21-.39-.69-.11-57.96-.12-58.08-.01-.12.12-.07%2C34.65.05%2C34.77.05.05%2C7.54.07%2C37.53.1%2C5.22%2C0%2C11.96-.01%2C14.98-.04ZM101.56%2C110.57c-.17-.1-2.7-2.69-3.72-3.8-.26-.28-.87-.93-1.36-1.44-1.25-1.3-2.87-3.02-3.78-4.01-.43-.47-1.29-1.37-1.91-2.01-.62-.64-1.48-1.54-1.91-2.01-.43-.47-1.45-1.56-2.28-2.42-.83-.86-1.78-1.87-2.11-2.23-.33-.36-.99-1.07-1.46-1.57-.47-.5-1.26-1.35-1.77-1.89s-1.23-1.31-1.6-1.7c-1.72-1.82-2.78-2.95-3.35-3.58-.34-.38-.67-.73-.74-.78-.12-.1-.68-.69-2.55-2.72-.43-.47-1-1.07-1.26-1.33-.26-.26-.72-.75-1.02-1.09-.3-.33-1.08-1.18-1.73-1.87-.66-.69-1.48-1.58-1.84-1.97-.58-.64-.87-.96-1.91-2.08-.17-.19-.56-.61-.85-.93-.3-.33-1.14-1.23-1.87-2-.73-.78-1.63-1.75-2-2.17-.37-.41-1.18-1.29-1.81-1.94-.63-.66-1.32-1.39-1.54-1.63-.59-.65-2.82-3.06-3.61-3.88-.38-.39-.8-.86-.95-1.02-.15-.17-.55-.6-.89-.95-1.72-1.8-3.19-3.35-3.55-3.74-.22-.24-.42-.46-.44-.48-.02-.02-.31-.33-.65-.68-.34-.36-1.07-1.12-1.64-1.7-.56-.58-1.18-1.22-1.36-1.43-.5-.56-1.98-2.14-3.07-3.26-.52-.54-1.27-1.33-1.67-1.75-.39-.41-1.39-1.47-2.21-2.33-.87-.92-1.54-1.57-1.6-1.56-.09.02-.1.48-.08%2C3.8%2C0%2C2.08.05%2C4.74.08%2C5.92.04%2C1.18.1%2C5.27.14%2C9.09.04%2C3.82.1%2C8.51.14%2C10.41.04%2C1.91.08%2C5.27.1%2C7.46.02%2C2.19.08%2C6.88.14%2C10.42.11%2C7.07.23%2C16.99.24%2C20.39v2.17s-.11.09-.11.09c-.09.07-3.75.09-18.11.09H.11s-.05-.15-.05-.15c-.08-.23-.07-88.28%2C0-88.45.07-.15%2C2.73-2.79%2C7.76-7.7%2C5.26-5.14%2C5.71-5.58%2C6.6-6.44.94-.9%2C3.22-3.13%2C5.79-5.65.86-.85%2C1.7-1.65%2C1.86-1.79l.29-.25h20.73l1.5%2C1.51c2.75%2C2.77%2C8.72%2C8.86%2C9.12%2C9.31.22.24.74.78%2C1.16%2C1.19.42.41%2C1.84%2C1.87%2C3.17%2C3.23%2C3.72%2C3.83%2C4.54%2C4.68%2C6.16%2C6.33.83.84%2C2.05%2C2.1%2C2.73%2C2.79.68.69%2C1.96%2C2.01%2C2.86%2C2.93%2C1.82%2C1.86%2C3.77%2C3.85%2C5.96%2C6.1.8.82%2C1.8%2C1.85%2C2.21%2C2.28.78.83%2C2.21%2C2.29%2C4.7%2C4.83.83.84%2C2.63%2C2.7%2C4.01%2C4.12%2C2.22%2C2.28%2C5.58%2C5.71%2C11.78%2C12.02%2C1.01%2C1.03%2C3.17%2C3.24%2C4.8%2C4.9%2C1.63%2C1.67%2C3.71%2C3.8%2C4.63%2C4.73.92.94%2C2.1%2C2.15%2C2.62%2C2.69.52.54%2C1.76%2C1.81%2C2.76%2C2.83.99%2C1.01%2C2.8%2C2.86%2C4.02%2C4.12%2C2.65%2C2.73%2C4.46%2C4.58%2C5.29%2C5.41.34.34%2C1.8%2C1.84%2C3.26%2C3.33%2C2.61%2C2.69%2C4.99%2C5.11%2C8.57%2C8.73%2C1.01%2C1.02%2C2.22%2C2.24%2C2.69%2C2.71.48.49.89.85.95.84.09-.02.11-.48.12-3.91l.02-3.89-1.17-1.18c-1.21-1.21-5.11-5.21-7.03-7.2-.6-.62-1.3-1.34-1.56-1.6-.26-.26-1.2-1.23-2.08-2.14-.88-.92-1.89-1.96-2.25-2.31-.36-.36-1.17-1.18-1.8-1.84-.63-.66-2.1-2.17-3.26-3.37-3.73-3.83-4.41-4.54-5.45-5.62-1.08-1.11-5.14-5.3-7.05-7.25-.62-.63-1.56-1.6-2.08-2.14-.52-.54-2.4-2.49-4.18-4.32-1.78-1.84-3.57-3.69-3.98-4.12-.41-.43-1.53-1.58-2.49-2.55-.97-.98-2.14-2.18-2.6-2.67-.84-.9-2.7-2.83-6.54-6.76-1.11-1.14-2.12-2.2-2.24-2.35-.11-.15-.45-.5-.74-.78-.29-.28-1.03-1.03-1.65-1.67-.62-.63-1.82-1.88-2.69-2.76-1.89-1.93-6.13-6.32-7.35-7.61-.48-.51-1.33-1.39-1.87-1.95-.55-.56-1.53-1.59-2.18-2.28s-1.71-1.79-2.34-2.45c-1.58-1.62-2.96-3.04-3.65-3.78-.91-.96-3.67-3.84-4.87-5.07-.6-.62-1.39-1.47-1.76-1.89-.37-.42-.76-.83-.87-.91-.22-.16-.26-.3-.09-.36.06-.02%2C3.79-.04%2C8.28-.04h8.18l.48.49c.26.27.86.89%2C1.33%2C1.38.89.93%2C1.94%2C2.02%2C4.15%2C4.29%2C2.5%2C2.56%2C3.65%2C3.75%2C5.62%2C5.79%2C1.09%2C1.12%2C2.94%2C3.04%2C4.12%2C4.25%2C1.18%2C1.21%2C2.65%2C2.73%2C3.27%2C3.37.62.64%2C1.75%2C1.81%2C2.52%2C2.59.77.79%2C1.69%2C1.74%2C2.04%2C2.11.69.73%2C2.8%2C2.88%2C7.12%2C7.25%2C1.5%2C1.52%2C3.41%2C3.45%2C4.25%2C4.31.84.85%2C1.55%2C1.55%2C1.59%2C1.55.03%2C0%2C.07-.04.09-.08.04-.1.14-7.41.23-16.15.04-3.56.1-8.71.14-11.44.04-2.73.07-5.97.07-7.19%2C0-1.81.02-2.24.1-2.35l.1-.13h96.66l1.09.12c3.67.41%2C4.01.47%2C6.13.94%2C1.32.29%2C2.92.71%2C3.04.78.04.02.17.07.28.1.26.07%2C1.03.34%2C1.54.54.21.08.5.19.65.24.15.05.35.14.45.2.1.05.22.1.26.1.1%2C0%2C2.19%2C1.03%2C2.94%2C1.45%2C1.83%2C1.02%2C3.87%2C2.36%2C5.1%2C3.34%2C2.15%2C1.74%2C4.35%2C3.83%2C5.69%2C5.42.65.77%2C1.81%2C2.23%2C2.11%2C2.66%2C2.4%2C3.37%2C4.44%2C7.44%2C5.55%2C11.03.07.24.18.58.23.75.05.17.14.44.19.61.59%2C1.81%2C1.24%2C4.97%2C1.6%2C7.8.53%2C4.13.41%2C9.19-.3%2C12.9-.17.87-.38%2C1.91-.45%2C2.21-.04.15-.1.39-.13.54-.07.29-.15.56-.64%2C2.14-.34%2C1.08-.55%2C1.73-.65%2C1.94-.03.07-.14.35-.24.61-.1.26-.23.62-.31.78-.57%2C1.35-.8%2C1.88-1.08%2C2.42-.47.93-.83%2C1.62-.9%2C1.73-.03.06-.25.44-.48.85-.44.77-.6%2C1.03-1.69%2C2.69-1.23%2C1.88-2.58%2C3.57-4.21%2C5.28-2.06%2C2.16-3.81%2C3.71-5.8%2C5.11-.22.15-.6.42-.86.61-.47.34-.95.65-1.4.92-.13.08-.32.19-.42.26-.19.13-1.19.72-1.52.91-.29.17-2.32%2C1.17-2.7%2C1.35-.18.08-.45.2-.61.28-.16.07-.52.23-.8.35-.28.12-.61.26-.72.31-.12.05-.24.1-.27.1-.03%2C0-.17.06-.33.13-.15.07-.39.16-.52.21-.69.24-1.45.48-1.94.62-.3.08-.67.2-.82.25-.48.16-2.45.63-3.54.83-1.74.33-3.91.6-5.58.69-.69.04-7.76.07-17.54.07h-16.38l-.09.11c-.08.1-.09%2C2.26-.09%2C13.57v13.45l-.18.08c-.14.07-6.84.09-32.4.1l-32.22.02-.18-.11Z%22/%3E%3Cpath%20transform%3D%22translate%28-50%2070%29%20scale%280.19167%29%22%20d%3D%22M190.88%2C59.31c5.68-.05%2C5.48-.04%2C7.15-.34%2C1.96-.35%2C4.21-1.18%2C5.8-2.15.21-.13.4-.23.43-.23.05%2C0%2C1.17-.81%2C1.64-1.19%2C1.91-1.54%2C3.49-3.52%2C4.6-5.75.65-1.31%2C1.17-3.01%2C1.51-4.94.14-.79.16-1.09.16-2.79%2C0-1.62-.02-2.05-.15-2.88-.16-1.07-.3-1.71-.5-2.39-.07-.24-.13-.46-.13-.49s-.14-.4-.3-.82c-.8-2.05-2.15-4.18-3.58-5.64-.96-.98-2.63-2.27-3.92-3.01-.41-.23-1.53-.76-1.87-.87-.09-.03-.42-.15-.71-.26-.48-.19-.91-.3-2.39-.66-.37-.09-.8-.16-2.21-.39-.69-.11-57.96-.12-58.08-.01-.12.12-.07%2C34.65.05%2C34.77.05.05%2C7.54.07%2C37.53.1%2C5.22%2C0%2C11.96-.01%2C14.98-.04ZM101.56%2C110.57c-.17-.1-2.7-2.69-3.72-3.8-.26-.28-.87-.93-1.36-1.44-1.25-1.3-2.87-3.02-3.78-4.01-.43-.47-1.29-1.37-1.91-2.01-.62-.64-1.48-1.54-1.91-2.01-.43-.47-1.45-1.56-2.28-2.42-.83-.86-1.78-1.87-2.11-2.23-.33-.36-.99-1.07-1.46-1.57-.47-.5-1.26-1.35-1.77-1.89s-1.23-1.31-1.6-1.7c-1.72-1.82-2.78-2.95-3.35-3.58-.34-.38-.67-.73-.74-.78-.12-.1-.68-.69-2.55-2.72-.43-.47-1-1.07-1.26-1.33-.26-.26-.72-.75-1.02-1.09-.3-.33-1.08-1.18-1.73-1.87-.66-.69-1.48-1.58-1.84-1.97-.58-.64-.87-.96-1.91-2.08-.17-.19-.56-.61-.85-.93-.3-.33-1.14-1.23-1.87-2-.73-.78-1.63-1.75-2-2.17-.37-.41-1.18-1.29-1.81-1.94-.63-.66-1.32-1.39-1.54-1.63-.59-.65-2.82-3.06-3.61-3.88-.38-.39-.8-.86-.95-1.02-.15-.17-.55-.6-.89-.95-1.72-1.8-3.19-3.35-3.55-3.74-.22-.24-.42-.46-.44-.48-.02-.02-.31-.33-.65-.68-.34-.36-1.07-1.12-1.64-1.7-.56-.58-1.18-1.22-1.36-1.43-.5-.56-1.98-2.14-3.07-3.26-.52-.54-1.27-1.33-1.67-1.75-.39-.41-1.39-1.47-2.21-2.33-.87-.92-1.54-1.57-1.6-1.56-.09.02-.1.48-.08%2C3.8%2C0%2C2.08.05%2C4.74.08%2C5.92.04%2C1.18.1%2C5.27.14%2C9.09.04%2C3.82.1%2C8.51.14%2C10.41.04%2C1.91.08%2C5.27.1%2C7.46.02%2C2.19.08%2C6.88.14%2C10.42.11%2C7.07.23%2C16.99.24%2C20.39v2.17s-.11.09-.11.09c-.09.07-3.75.09-18.11.09H.11s-.05-.15-.05-.15c-.08-.23-.07-88.28%2C0-88.45.07-.15%2C2.73-2.79%2C7.76-7.7%2C5.26-5.14%2C5.71-5.58%2C6.6-6.44.94-.9%2C3.22-3.13%2C5.79-5.65.86-.85%2C1.7-1.65%2C1.86-1.79l.29-.25h20.73l1.5%2C1.51c2.75%2C2.77%2C8.72%2C8.86%2C9.12%2C9.31.22.24.74.78%2C1.16%2C1.19.42.41%2C1.84%2C1.87%2C3.17%2C3.23%2C3.72%2C3.83%2C4.54%2C4.68%2C6.16%2C6.33.83.84%2C2.05%2C2.1%2C2.73%2C2.79.68.69%2C1.96%2C2.01%2C2.86%2C2.93%2C1.82%2C1.86%2C3.77%2C3.85%2C5.96%2C6.1.8.82%2C1.8%2C1.85%2C2.21%2C2.28.78.83%2C2.21%2C2.29%2C4.7%2C4.83.83.84%2C2.63%2C2.7%2C4.01%2C4.12%2C2.22%2C2.28%2C5.58%2C5.71%2C11.78%2C12.02%2C1.01%2C1.03%2C3.17%2C3.24%2C4.8%2C4.9%2C1.63%2C1.67%2C3.71%2C3.8%2C4.63%2C4.73.92.94%2C2.1%2C2.15%2C2.62%2C2.69.52.54%2C1.76%2C1.81%2C2.76%2C2.83.99%2C1.01%2C2.8%2C2.86%2C4.02%2C4.12%2C2.65%2C2.73%2C4.46%2C4.58%2C5.29%2C5.41.34.34%2C1.8%2C1.84%2C3.26%2C3.33%2C2.61%2C2.69%2C4.99%2C5.11%2C8.57%2C8.73%2C1.01%2C1.02%2C2.22%2C2.24%2C2.69%2C2.71.48.49.89.85.95.84.09-.02.11-.48.12-3.91l.02-3.89-1.17-1.18c-1.21-1.21-5.11-5.21-7.03-7.2-.6-.62-1.3-1.34-1.56-1.6-.26-.26-1.2-1.23-2.08-2.14-.88-.92-1.89-1.96-2.25-2.31-.36-.36-1.17-1.18-1.8-1.84-.63-.66-2.1-2.17-3.26-3.37-3.73-3.83-4.41-4.54-5.45-5.62-1.08-1.11-5.14-5.3-7.05-7.25-.62-.63-1.56-1.6-2.08-2.14-.52-.54-2.4-2.49-4.18-4.32-1.78-1.84-3.57-3.69-3.98-4.12-.41-.43-1.53-1.58-2.49-2.55-.97-.98-2.14-2.18-2.6-2.67-.84-.9-2.7-2.83-6.54-6.76-1.11-1.14-2.12-2.2-2.24-2.35-.11-.15-.45-.5-.74-.78-.29-.28-1.03-1.03-1.65-1.67-.62-.63-1.82-1.88-2.69-2.76-1.89-1.93-6.13-6.32-7.35-7.61-.48-.51-1.33-1.39-1.87-1.95-.55-.56-1.53-1.59-2.18-2.28s-1.71-1.79-2.34-2.45c-1.58-1.62-2.96-3.04-3.65-3.78-.91-.96-3.67-3.84-4.87-5.07-.6-.62-1.39-1.47-1.76-1.89-.37-.42-.76-.83-.87-.91-.22-.16-.26-.3-.09-.36.06-.02%2C3.79-.04%2C8.28-.04h8.18l.48.49c.26.27.86.89%2C1.33%2C1.38.89.93%2C1.94%2C2.02%2C4.15%2C4.29%2C2.5%2C2.56%2C3.65%2C3.75%2C5.62%2C5.79%2C1.09%2C1.12%2C2.94%2C3.04%2C4.12%2C4.25%2C1.18%2C1.21%2C2.65%2C2.73%2C3.27%2C3.37.62.64%2C1.75%2C1.81%2C2.52%2C2.59.77.79%2C1.69%2C1.74%2C2.04%2C2.11.69.73%2C2.8%2C2.88%2C7.12%2C7.25%2C1.5%2C1.52%2C3.41%2C3.45%2C4.25%2C4.31.84.85%2C1.55%2C1.55%2C1.59%2C1.55.03%2C0%2C.07-.04.09-.08.04-.1.14-7.41.23-16.15.04-3.56.1-8.71.14-11.44.04-2.73.07-5.97.07-7.19%2C0-1.81.02-2.24.1-2.35l.1-.13h96.66l1.09.12c3.67.41%2C4.01.47%2C6.13.94%2C1.32.29%2C2.92.71%2C3.04.78.04.02.17.07.28.1.26.07%2C1.03.34%2C1.54.54.21.08.5.19.65.24.15.05.35.14.45.2.1.05.22.1.26.1.1%2C0%2C2.19%2C1.03%2C2.94%2C1.45%2C1.83%2C1.02%2C3.87%2C2.36%2C5.1%2C3.34%2C2.15%2C1.74%2C4.35%2C3.83%2C5.69%2C5.42.65.77%2C1.81%2C2.23%2C2.11%2C2.66%2C2.4%2C3.37%2C4.44%2C7.44%2C5.55%2C11.03.07.24.18.58.23.75.05.17.14.44.19.61.59%2C1.81%2C1.24%2C4.97%2C1.6%2C7.8.53%2C4.13.41%2C9.19-.3%2C12.9-.17.87-.38%2C1.91-.45%2C2.21-.04.15-.1.39-.13.54-.07.29-.15.56-.64%2C2.14-.34%2C1.08-.55%2C1.73-.65%2C1.94-.03.07-.14.35-.24.61-.1.26-.23.62-.31.78-.57%2C1.35-.8%2C1.88-1.08%2C2.42-.47.93-.83%2C1.62-.9%2C1.73-.03.06-.25.44-.48.85-.44.77-.6%2C1.03-1.69%2C2.69-1.23%2C1.88-2.58%2C3.57-4.21%2C5.28-2.06%2C2.16-3.81%2C3.71-5.8%2C5.11-.22.15-.6.42-.86.61-.47.34-.95.65-1.4.92-.13.08-.32.19-.42.26-.19.13-1.19.72-1.52.91-.29.17-2.32%2C1.17-2.7%2C1.35-.18.08-.45.2-.61.28-.16.07-.52.23-.8.35-.28.12-.61.26-.72.31-.12.05-.24.1-.27.1-.03%2C0-.17.06-.33.13-.15.07-.39.16-.52.21-.69.24-1.45.48-1.94.62-.3.08-.67.2-.82.25-.48.16-2.45.63-3.54.83-1.74.33-3.91.6-5.58.69-.69.04-7.76.07-17.54.07h-16.38l-.09.11c-.08.1-.09%2C2.26-.09%2C13.57v13.45l-.18.08c-.14.07-6.84.09-32.4.1l-32.22.02-.18-.11Z%22/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -42,7 +41,7 @@ body {
   overflow-x: clip;
   background: var(--bg);
   color: var(--text);
-  font: 400 18px/28px var(--font-body);
+  font: 400 17px/27px var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 700; margin: 0; letter-spacing: -0.02em; text-wrap: balance; }
@@ -113,74 +112,36 @@ a:hover .arrow { transform: translateX(4px); }
 .nav__toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
 .mobile-menu { display: none; }
 
-/* ---------- Page frame and the pillar ---------- */
+/* ---------- Page frame ---------- */
 .page {
-  position: relative;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 var(--pad) 0 calc(var(--pad) + var(--rail));
+  padding: 0 var(--pad);
 }
-.pillar {
-  position: absolute;
-  top: 0; bottom: 0;
-  left: calc(var(--pad) + var(--pillar-x));
-  width: 1px;
-  background: var(--line);
-  pointer-events: none;
-}
-.pillar__fill {
-  position: absolute; inset: 0;
-  background: linear-gradient(to bottom, rgba(255,255,255,.7), rgba(255,255,255,.25));
-  transform: scaleY(0);
-  transform-origin: top;
-}
-.pillar__star {
-  position: absolute; top: 40px; left: -7px;
-  width: 15px; height: 15px; color: #fff;
-  filter: drop-shadow(0 0 6px rgba(255,255,255,.8)) drop-shadow(0 0 18px rgba(255,255,255,.35));
-  animation: twinkle 4s ease-in-out infinite;
-}
-@keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .7; transform: scale(.85); } }
 
 /* ---------- Section frame ---------- */
-.sec { position: relative; padding-top: clamp(104px, 13vw, 176px); }
+.sec { padding-top: var(--gap-sec); }
 .sec__head {
-  position: relative;
-  display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;
-  margin-bottom: clamp(36px, 4vw, 56px);
+  display: grid; justify-items: center; gap: 18px;
+  text-align: center;
+  margin: 0 auto clamp(48px, 6vw, 80px);
+  max-width: 720px;
 }
-.sec__head h2 { font-size: clamp(34px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -0.03em; max-width: 16ch; }
+.sec__head h2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.12; letter-spacing: -0.025em; }
 .sec__num {
-  position: absolute;
-  left: calc(-1 * var(--rail));
-  width: calc(var(--pillar-x) - 22px);
-  top: .55em;
-  text-align: right;
-  font: 500 13px/1 var(--font-mono);
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 400 12px/1 var(--font-mono); letter-spacing: .04em;
   color: var(--text-3);
 }
-/* A diamond node on the pillar, filled once the section is in view */
-.sec__head::before {
-  content: "";
-  position: absolute;
-  left: calc(-1 * var(--rail) + var(--pillar-x) - 4px);
-  top: calc(.55em - 1px);
-  width: 9px; height: 9px;
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-  transform: rotate(45deg) scale(.6);
-  transition: background .6s var(--ease), border-color .6s var(--ease), transform .6s var(--ease);
-}
-.sec__head.is-in::before { background: #fff; border-color: #fff; transform: rotate(45deg) scale(1); }
-.sec__lede { max-width: 420px; color: var(--text-2); font-size: 16px; line-height: 26px; }
+.sec__star { width: 9px; height: 9px; color: var(--text); }
+.sec__lede { max-width: 48ch; color: var(--text-2); font-size: 16px; line-height: 26px; }
 .note { margin-top: 16px; font-size: 13px; line-height: 20px; color: var(--text-3); }
 
 /* ---------- Hero ---------- */
-.hero { padding-top: 32px; }
+.hero { padding-top: 40px; display: grid; justify-items: center; text-align: center; }
 .hero__meta {
-  display: flex; flex-wrap: wrap; gap: 8px 28px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px;
   font: 400 12px/1.4 var(--font-mono); letter-spacing: .03em; color: var(--text-3);
-  padding: 16px 0 0;
 }
 .status { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); }
 .status i, .steps__num em i {
@@ -190,32 +151,20 @@ a:hover .arrow { transform: translateX(4px); }
 }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.55); } 100% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } }
 
-.hero__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 24px;
-  padding: clamp(32px, 6vw, 80px) 0 clamp(24px, 4vw, 48px);
-}
 .hero__title {
-  font-size: clamp(44px, 7.4vw, 112px);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  max-width: 17ch;
+  font-size: clamp(32px, 4.4vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
 }
-.hero__foot {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) auto minmax(0, 1fr);
-  align-items: end;
-  gap: 32px 48px;
-  padding-top: 32px;
-  border-top: 1px solid var(--line);
-}
-.hero__intro { color: var(--text-2); max-width: 44ch; }
-.hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
-.hero__disc { justify-self: end; display: grid; gap: 6px; font-size: 15px; line-height: 22px; }
-.hero__disc span { font: 400 12px/1 var(--font-mono); color: var(--text-3); margin-right: 12px; }
+.hero__intro { margin-top: 20px; color: var(--text-2); font-size: 17px; }
+.hero__ctas { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px; }
 
-.hero__mark { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+.hero__mark {
+  position: relative; display: grid; place-items: center;
+  width: min(440px, 78vw); aspect-ratio: 1.45;
+  margin: clamp(40px, 6vw, 72px) 0 clamp(32px, 4vw, 48px);
+}
 .hero__mark svg {
   position: relative; width: 100%; height: auto;
   opacity: 0; transform: translateY(8px);
@@ -232,35 +181,33 @@ a:hover .arrow { transform: translateX(4px); }
 @keyframes rise { to { opacity: 1; transform: none; } }
 @keyframes breathe { 0%, 100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
 
-.clients {
-  margin-top: clamp(72px, 9vw, 120px);
-  font: 600 clamp(24px, 3vw, 40px)/1.3 var(--font-head);
-  letter-spacing: -0.02em;
-  color: var(--text-3);
-  max-width: 30ch;
+.clients { margin-top: clamp(96px, 11vw, 160px); width: 100%; }
+.clients__label { font: 400 12px/1 var(--font-mono); letter-spacing: .04em; color: var(--text-3); }
+.clients__label span { opacity: .6; }
+.clients ul {
+  margin-top: 28px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 16px clamp(32px, 5vw, 64px);
 }
-.clients b { font-weight: 600; color: var(--text); }
-.clients__label { color: var(--text-3); }
-.clients__note { display: block; margin-top: 16px; font: 400 13px/20px var(--font-body); letter-spacing: 0; }
+.clients li { font: 600 17px/1 var(--font-head); letter-spacing: -0.01em; color: var(--text-2); }
 
 /* ---------- Work list ---------- */
-.work { border-top: 1px solid var(--line); }
+.work { border-top: 1px solid var(--line); max-width: 1080px; margin: 0 auto; }
 .work__row { border-bottom: 1px solid var(--line); }
 .work__row > a {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr) 170px 92px 56px 24px;
   align-items: center;
   gap: 24px;
-  padding: 28px 0;
+  padding: 26px 0;
 }
 .work__idx, .work__year { font: 400 13px/1 var(--font-mono); color: var(--text-3); }
 .work__main { display: grid; gap: 6px; }
 .work__title {
-  font: 600 clamp(24px, 3vw, 40px)/1.1 var(--font-head);
-  letter-spacing: -0.025em;
+  font: 600 clamp(19px, 1.8vw, 24px)/1.2 var(--font-head);
+  letter-spacing: -0.015em;
   transition: transform .4s var(--ease);
 }
-.work__row:hover .work__title { transform: translateX(10px); }
+.work__row:hover .work__title { transform: translateX(8px); }
 .work__row .arrow { color: var(--text-3); transition: color .25s var(--ease), transform .25s var(--ease); }
 .work__row:hover .arrow { color: var(--text); }
 .work__body { color: var(--text-2); font-size: 15px; line-height: 22px; max-width: 56ch; }
@@ -313,12 +260,12 @@ a:hover .arrow { transform: translateX(4px); }
 .mock__cols i { height: 30px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line); }
 
 /* ---------- Services ---------- */
-.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); max-width: 1080px; margin: 0 auto; }
 .service { padding: 32px 32px 40px 0; position: relative; }
 .service + .service { padding-left: 32px; border-left: 1px solid var(--line); }
 .service__num { font: 400 12px/1 var(--font-mono); color: var(--text-3); }
-.service h3 { font-size: 24px; line-height: 1.25; margin: 40px 0 12px; }
-.service p { color: var(--text-2); font-size: 16px; line-height: 26px; }
+.service h3 { font-size: 20px; line-height: 1.3; margin: 32px 0 10px; }
+.service p { color: var(--text-2); font-size: 15px; line-height: 24px; }
 .service ul { margin-top: 28px; display: grid; gap: 0; }
 .service li { font-size: 15px; padding: 11px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; }
 .service li::after { content: "↗"; color: var(--text-3); transition: color .2s, transform .25s var(--ease); }
@@ -341,16 +288,16 @@ a:hover .arrow { transform: translateX(4px); }
 .tree em { font-style: normal; color: var(--text-3); }
 
 /* ---------- Case studies ---------- */
-.feature { padding: 40px 0 48px; border-top: 1px solid var(--line); }
+.feature { padding: 48px 0 0; border-top: 1px solid var(--line); max-width: 1080px; margin: 0 auto; }
 .feature__client, .case-list__client { font: 400 12px/1 var(--font-mono); color: var(--text-3); letter-spacing: .03em; }
 .feature__client span { padding: 0 6px; }
-.feature h3 { font-size: clamp(30px, 4vw, 56px); line-height: 1.06; letter-spacing: -0.035em; margin: 20px 0 36px; max-width: 18ch; }
-.feature__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-.feature__grid > div > p { color: var(--text-2); margin-bottom: 20px; max-width: 52ch; }
+.feature h3 { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.2; letter-spacing: -0.02em; margin: 16px 0 32px; max-width: 24ch; }
+.feature__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.feature__grid > div > p { color: var(--text-2); font-size: 16px; line-height: 26px; margin-bottom: 20px; max-width: 52ch; }
 .stats { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-left: 1px solid var(--line); }
 .stats div { padding: 0 20px; display: grid; gap: 10px; }
 .stats div + div { border-left: 1px solid var(--line); }
-.stats dd { margin: 0; font: 700 clamp(30px, 3.4vw, 48px)/1 var(--font-head); letter-spacing: -0.03em; }
+.stats dd { margin: 0; font: 700 clamp(26px, 2.6vw, 36px)/1 var(--font-head); letter-spacing: -0.03em; }
 .stats dt { font-size: 14px; color: var(--text-2); line-height: 1.35; }
 
 .case-list { border-top: 1px solid var(--line); }
@@ -367,7 +314,7 @@ a:hover .arrow { transform: translateX(4px); }
 .case-list__a { color: var(--text-2); font-size: 15px; line-height: 24px; }
 
 /* ---------- Process ---------- */
-.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; max-width: 1080px; margin: 0 auto; }
 .steps li { padding: 28px 28px 0 0; border-top: 1px solid var(--line); position: relative; }
 .steps li + li { padding-left: 28px; border-left: 1px solid var(--line); }
 .steps li::before {
@@ -377,24 +324,24 @@ a:hover .arrow { transform: translateX(4px); }
 .steps li.is-in::before { width: 100%; }
 .steps__num { display: flex; align-items: center; justify-content: space-between; font: 400 12px/1 var(--font-mono); color: var(--text-3); margin-bottom: 40px; }
 .steps__num em { display: inline-flex; align-items: center; gap: 8px; font-style: normal; color: var(--text-2); }
-.steps h3 { font-size: 24px; margin-bottom: 10px; }
-.steps p { color: var(--text-2); font-size: 16px; line-height: 26px; }
+.steps h3 { font-size: 20px; margin-bottom: 8px; }
+.steps p { color: var(--text-2); font-size: 15px; line-height: 24px; }
 
 /* ---------- FAQ and quote ---------- */
-.faq { border-top: 1px solid var(--line); max-width: 900px; }
+.faq { border-top: 1px solid var(--line); max-width: 760px; margin: 0 auto; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary {
   list-style: none; cursor: pointer;
   display: flex; justify-content: space-between; align-items: center; gap: 24px;
   padding: 24px 0;
-  font: 600 clamp(18px, 1.8vw, 22px)/1.35 var(--font-head); letter-spacing: -0.01em;
+  font: 600 17px/1.4 var(--font-head); letter-spacing: -0.005em;
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq__icon { position: relative; flex: none; width: 14px; height: 14px; }
 .faq__icon::before, .faq__icon::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; transition: transform .3s var(--ease); }
 .faq__icon::after { transform: rotate(90deg); }
 .faq details[open] .faq__icon::after { transform: rotate(0deg); }
-.faq details p { color: var(--text-2); padding: 0 48px 28px 0; max-width: 64ch; }
+.faq details p { color: var(--text-2); font-size: 16px; line-height: 26px; padding: 0 48px 24px 0; max-width: 64ch; }
 
 .quote { margin: clamp(80px, 10vw, 136px) 0 0; max-width: 980px; }
 .quote blockquote { margin: 0; font: 500 clamp(24px, 3vw, 40px)/1.3 var(--font-head); letter-spacing: -0.02em; }
@@ -402,9 +349,9 @@ a:hover .arrow { transform: translateX(4px); }
 .quote strong { color: var(--text); font-weight: 600; }
 
 /* ---------- Contact ---------- */
-.contact .sec__head h2 { font-size: clamp(44px, 7vw, 104px); line-height: .98; letter-spacing: -0.045em; max-width: 12ch; }
-.contact__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
-.contact__side { display: grid; gap: 20px; justify-items: start; color: var(--text-2); position: sticky; top: 104px; }
+.contact .sec__head h2 { font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; }
+.contact .sec__lede .link { color: var(--text); font-size: inherit; background-size: 100% 1px; }
+.contact__grid { max-width: 640px; margin: 0 auto; }
 
 .form { display: grid; gap: 28px; }
 .form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
@@ -414,7 +361,7 @@ a:hover .arrow { transform: translateX(4px); }
 .field em { font-style: normal; opacity: .6; margin-left: 6px; }
 .field input, .field textarea {
   width: 100%;
-  font: 400 17px/1.5 var(--font-body);
+  font: 400 16px/1.5 var(--font-body);
   color: var(--text);
   background: transparent;
   border: 0;
@@ -434,9 +381,9 @@ a:hover .arrow { transform: translateX(4px); }
 .chip { position: relative; cursor: pointer; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .chip span {
-  display: inline-flex; align-items: center; height: 44px; padding: 0 18px;
+  display: inline-flex; align-items: center; height: 40px; padding: 0 16px;
   border: 1px solid var(--line-strong); border-radius: 2px;
-  font-size: 15px; color: var(--text-2);
+  font-size: 14px; color: var(--text-2);
   transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
 }
 .chip:hover span { border-color: rgba(255,255,255,.4); color: var(--text); }
@@ -447,13 +394,13 @@ a:hover .arrow { transform: translateX(4px); }
 .btn:disabled { opacity: .6; cursor: progress; }
 .form__error { color: var(--text); font-size: 14px; }
 .form--done { justify-items: start; gap: 14px; padding: 40px; border: 1px solid var(--line); border-radius: 4px; }
-.form--done h3 { font-size: 32px; }
+.form--done h3 { font-size: 24px; }
 .form--done p { color: var(--text-2); }
 .form--done button { background: none; border: 0; color: var(--text); cursor: pointer; padding: 0; font-family: inherit; }
 .form__star { width: 18px; height: 18px; filter: drop-shadow(0 0 8px rgba(255,255,255,.7)); }
 
 /* ---------- Footer ---------- */
-.footer { margin-top: clamp(104px, 13vw, 176px); border-top: 1px solid var(--line); }
+.footer { margin-top: var(--gap-sec); border-top: 1px solid var(--line); }
 .footer__pattern {
   height: 84px;
   background-color: var(--bg);
@@ -492,25 +439,16 @@ a:hover .arrow { transform: translateX(4px); }
 @media (max-width: 1100px) {
   .work__row > a { grid-template-columns: 40px minmax(0, 1fr) 92px 56px 24px; }
   .work__tags { display: none; }
-  .hero__foot { grid-template-columns: minmax(0, 1fr) auto; }
-  .hero__disc { grid-column: 1 / -1; justify-self: start; display: flex; flex-wrap: wrap; gap: 8px 28px; }
 }
 
 @media (max-width: 860px) {
-  :root { --rail: 40px; --pillar-x: 12px; }
   .nav__links, .nav__time, .nav__actions .btn { display: none; }
   .nav__toggle { display: block; }
   .mobile-menu { display: grid; max-height: 0; overflow: hidden; padding: 0 var(--pad); transition: max-height .35s var(--ease); }
   .mobile-menu.is-open { max-height: 380px; border-bottom: 1px solid var(--line); }
   .mobile-menu a { padding: 15px 0; border-top: 1px solid var(--line); font-size: 18px; color: var(--text-2); }
 
-  .sec__num { position: static; display: block; width: auto; text-align: left; margin-bottom: 14px; }
-  .sec__head { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .sec__head::before { top: 2px; }
-
-  .hero__grid { grid-template-columns: 1fr; gap: 0; padding-top: 24px; }
-  .hero__mark { order: -1; width: min(360px, 90%); margin: 0 auto -8px; }
-  .hero__foot { grid-template-columns: 1fr; gap: 28px; }
+  .hero__meta > span:first-child { display: none; }
 
   .work__row > a { grid-template-columns: 32px minmax(0, 1fr) 24px; row-gap: 12px; padding: 24px 0; }
   .work__row > a > .tag, .work__year { grid-column: 2; }
@@ -530,8 +468,7 @@ a:hover .arrow { transform: translateX(4px); }
   .case-list__client, .case-list__q, .case-list__a { grid-column: 1; }
   .case-list .arrow { grid-column: 2; grid-row: 1; }
   .footer__inner { flex-direction: column; }
-  .contact__grid, .form__row { grid-template-columns: 1fr; gap: 28px; }
-  .contact__side { position: static; }
+  .form__row { grid-template-columns: 1fr; gap: 28px; }
 }
 
 @media (max-width: 520px) {

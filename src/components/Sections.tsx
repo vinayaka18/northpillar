@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
   CLIENTS, EMAIL, FAQ, FEATURED_CASE, FOOTER_COLS, NAV, PROJECTS, SERVICES, STEPS, type Project,
 } from '../data'
@@ -72,42 +72,16 @@ export function Nav() {
   )
 }
 
-/* ---------- The pillar: a hairline down the page, filling as you scroll ---------- */
-export function Pillar() {
-  const fill = useRef<HTMLSpanElement>(null)
-  useEffect(() => {
-    let raf = 0
-    const on = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const max = document.documentElement.scrollHeight - window.innerHeight
-        const p = max > 0 ? Math.min(1, window.scrollY / max) : 0
-        fill.current?.style.setProperty('transform', `scaleY(${p.toFixed(4)})`)
-      })
-    }
-    on()
-    window.addEventListener('scroll', on, { passive: true })
-    window.addEventListener('resize', on)
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); window.removeEventListener('resize', on) }
-  }, [])
-  return (
-    <div className="pillar" aria-hidden="true">
-      <Star className="pillar__star" />
-      <span className="pillar__fill" ref={fill} />
-    </div>
-  )
-}
-
-/* ---------- Section frame: number on the pillar, title, optional aside ---------- */
-function Section({ id, num, title, aside, children, className = '' }: {
-  id: string; num: string; title: string; aside?: ReactNode; children: ReactNode; className?: string
+/* ---------- Section frame: small starred label, centred title, optional lede ---------- */
+function Section({ id, num, label, title, lede, children, className = '' }: {
+  id: string; num: string; label: string; title: string; lede?: ReactNode; children: ReactNode; className?: string
 }) {
   return (
     <section className={`sec ${className}`} id={id}>
       <header className="sec__head reveal">
-        <span className="sec__num">{num}</span>
+        <span className="sec__num"><Star className="sec__star" /> {num} · {label}</span>
         <h2>{title}</h2>
-        {aside}
+        {lede && <p className="sec__lede">{lede}</p>}
       </header>
       {children}
     </section>
@@ -125,30 +99,19 @@ export function Hero() {
         <span className="status"><i /> Taking on projects for 2027</span>
       </div>
 
-      <div className="hero__grid">
-        <h1 className="hero__title">
-          A steady direction, and the strength to build&nbsp;on&nbsp;it.
-        </h1>
-        <HeroMark />
+      <HeroMark />
+
+      <h1 className="hero__title">A steady direction, and the strength to build&nbsp;on&nbsp;it.</h1>
+      <p className="hero__intro">Software, branding and digital marketing from Bengaluru.</p>
+      <div className="hero__ctas">
+        <a className="btn btn--light" href="#contact">Start a project <Star className="btn__star" /></a>
+        <a className="link" href="#work">See our work <Arrow /></a>
       </div>
 
-      <div className="hero__foot">
-        <p className="hero__intro">Software, branding and digital marketing.</p>
-        <div className="hero__ctas">
-          <a className="btn btn--light" href="#contact">Start a project <Star className="btn__star" /></a>
-          <a className="link" href="#work">See our work <Arrow /></a>
-        </div>
+      <div className="clients reveal">
+        <p className="clients__label">Trusted by teams across India <span>(placeholder names)</span></p>
+        <ul>{CLIENTS.map((c) => <li key={c}>{c}</li>)}</ul>
       </div>
-
-      <p className="clients reveal">
-        <span className="clients__label">Trusted by</span>{' '}
-        {CLIENTS.map((c, i) => (
-          <span key={c}>
-            <b>{c}</b>{i < CLIENTS.length - 2 ? ', ' : i === CLIENTS.length - 2 ? ' and ' : '.'}
-          </span>
-        ))}
-        <span className="clients__note">Placeholder names.</span>
-      </p>
     </section>
   )
 }
@@ -186,7 +149,7 @@ function Media({ kind }: { kind: Project['media'] }) {
 
 export function Work() {
   return (
-    <Section id="work" num="01" title="Selected work">
+    <Section id="work" num="01" label="Work" title="Selected work">
       <ul className="work">
         {PROJECTS.map((p, i) => (
           <li key={p.title} className="work__row reveal">
@@ -212,6 +175,7 @@ export function Services() {
     <Section
       id="services"
       num="02"
+      label="Services"
       title="Three disciplines, one team"
     >
       <div className="services">
@@ -233,7 +197,7 @@ export function Services() {
 export function Cases() {
   const f = FEATURED_CASE
   return (
-    <Section id="cases" num="03" title="Case study">
+    <Section id="cases" num="03" label="Case study" title="One question, answered well">
       <article className="feature reveal">
         <p className="feature__client">{f.client} <span>/</span> {f.area}</p>
         <h3>{f.title}</h3>
@@ -256,7 +220,7 @@ export function Cases() {
 /* ---------- Process, FAQ, quote ---------- */
 export function Process() {
   return (
-    <Section id="process" num="04" title="Ask first, then build">
+    <Section id="process" num="04" label="Process" title="Ask first, then build">
       <ol className="steps">
         {STEPS.map((s, i) => (
           <li key={s.title} className={`reveal${'ongoing' in s && s.ongoing ? ' is-ongoing' : ''}`}>
@@ -272,7 +236,7 @@ export function Process() {
 
 export function Faq() {
   return (
-    <Section id="faq" num="05" title="Questions">
+    <Section id="faq" num="05" label="FAQ" title="Questions">
       <div className="faq">
         {FAQ.map((f) => (
           <details key={f.q} className="reveal">
@@ -320,13 +284,11 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact" num="06" title="Start a project" className="contact">
+    <Section
+      id="contact" num="06" label="Contact" title="Start a project" className="contact"
+      lede={<>Tell us what you need. We reply within two working days, or write to <a className="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
+    >
       <div className="contact__grid">
-        <div className="contact__side reveal">
-          <p>Tell us what you need. We reply within two working days.</p>
-          <a className="link" href={`mailto:${EMAIL}`}>{EMAIL} <Arrow /></a>
-        </div>
-
         {status === 'sent' ? (
           <div className="form form--done reveal is-in" role="status">
             <Star className="form__star" />
