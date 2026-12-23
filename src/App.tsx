@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Cases, Contact, Faq, Footer, Hero, Nav, Process, Services, Work } from './components/Sections'
+import { Contact, Faq, Footer, Hero, Nav, Process, Quotes, Services, Work } from './components/Sections'
 
 /** Fade blocks in as they scroll into view, with a small stagger inside each group. */
 function useReveal() {
@@ -34,7 +34,7 @@ export default function App() {
         <Hero />
         <Work />
         <Services />
-        <Cases />
+        <Quotes />
         <Process />
         <Faq />
         <Contact />

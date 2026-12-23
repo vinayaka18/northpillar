@@ -11,16 +11,23 @@ export const CLIENTS = ['Kaveri Foods', 'Halli Mart', 'Indus Ledger', 'Nimbus He
 
 export type Project = {
   title: string
-  tags: string[] // discipline(s), then year last
+  kind: string // discipline · sector
+  body: string
   media: 'app' | 'brand' | 'chart' | 'site'
   status: 'Live' | 'In build' | 'Retainer'
+  year: string
+  stats?: { value: string; label: string }[]
 }
 
 export const PROJECTS: Project[] = [
-  { title: 'Kaveri Foods ordering app', tags: ['Software', '2026'], media: 'app', status: 'Live' },
-  { title: 'Tara Living identity', tags: ['Branding', '2026'], media: 'brand', status: 'In build' },
-  { title: 'Nimbus Health campaign', tags: ['Marketing', '2025'], media: 'chart', status: 'Retainer' },
-  { title: 'Indus Ledger dashboard', tags: ['Software', '2025'], media: 'site', status: 'Live' },
+  {
+    title: 'Kaveri Foods', kind: 'Software · Food delivery', media: 'app', status: 'Live', year: '2026',
+    body: 'Customers were leaving at the address form. We cut checkout to one screen.',
+    stats: [{ value: '+00%', label: 'Checkout completion' }, { value: '00s', label: 'Time to order' }, { value: '0.0×', label: 'Repeat orders' }],
+  },
+  { title: 'Tara Living', kind: 'Branding · Furniture', media: 'brand', status: 'In build', year: '2026', body: 'A name, mark and packaging system for a furniture label going national.' },
+  { title: 'Nimbus Health', kind: 'Marketing · Clinics', media: 'chart', status: 'Retainer', year: '2025', body: 'Search and social for six clinics, reported every month.' },
+  { title: 'Indus Ledger', kind: 'Software · Finance', media: 'site', status: 'Live', year: '2025', body: 'A dashboard that turns daily ledgers into one clear view.' },
 ]
 
 export const SERVICES = [
@@ -29,17 +36,16 @@ export const SERVICES = [
   { title: 'Marketing', body: 'Channels tested and measured, budget where it works.', items: ['Search and social', 'SEO', 'Landing pages'] },
 ]
 
-export const FEATURED_CASE = {
-  client: 'Kaveri Foods',
-  area: 'Software',
-  title: 'Why were customers leaving at checkout?',
-  body: 'The address form, not the payment. We cut it to one screen.',
-  stats: [
-    { label: 'Checkout completion', value: '+00%' },
-    { label: 'Time to order', value: '00s' },
-    { label: 'Repeat orders', value: '0.0×' },
-  ],
-}
+export const QUOTES = [
+  { text: 'They asked better questions in the first call than our last agency did in a year.', name: 'Ananya R.', role: 'Founder, Kaveri Foods' },
+  { text: 'We change prices and photos ourselves now. Nothing waits on a developer.', name: 'Rahul M.', role: 'Operations, Halli Mart' },
+]
+
+export const FACTS = [
+  ['Reply', 'Within two working days'],
+  ['Studio', 'Bengaluru, India'],
+  ['Languages', 'English, Kannada, Hindi'],
+]
 
 export const STEPS = [
   { title: 'Ask', body: 'Find where customers pause.' },

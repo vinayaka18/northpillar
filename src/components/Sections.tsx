@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import {
-  CLIENTS, EMAIL, FAQ, FEATURED_CASE, FOOTER_COLS, NAV, PROJECTS, SERVICES, STEPS, type Project,
+  CLIENTS, EMAIL, FACTS, FAQ, FOOTER_COLS, NAV, PROJECTS, QUOTES, SERVICES, STEPS, type Project,
 } from '../data'
 import { HeroMark } from './HeroMark'
 import { Mark, Wordmark } from './Logo'
@@ -108,6 +108,8 @@ export function Hero() {
         <a className="link" href="#work">See our work <Arrow /></a>
       </div>
 
+      <Showcase />
+
       <div className="clients reveal">
         <p className="clients__label">Trusted by teams across India <span>(placeholder names)</span></p>
         <ul>{CLIENTS.map((c) => <li key={c}>{c}</li>)}</ul>
@@ -147,24 +149,71 @@ function Media({ kind }: { kind: Project['media'] }) {
   }
 }
 
-export function Work() {
+/** A project in a browser frame under the hero, with two more peeking in at the sides. */
+function Showcase() {
   return (
-    <Section id="work" num="01" label="Work" title="Selected work">
-      <ul className="work">
-        {PROJECTS.map((p, i) => (
-          <li key={p.title} className="work__row reveal">
-            <a href="#work">
-              <span className="work__idx">{String(i + 1).padStart(2, '0')}</span>
-              <span className="work__title">{p.title}</span>
-              <span className="work__tags">{p.tags.slice(0, -1).join(' · ')}</span>
-              <span className={`tag tag--${p.status.replace(' ', '-').toLowerCase()}`}>{p.status}</span>
-              <span className="work__year">{p.tags[p.tags.length - 1]}</span>
-              <Arrow />
-            </a>
-            <div className="work__media-inline" aria-hidden="true"><Media kind={p.media} /></div>
-          </li>
-        ))}
-      </ul>
+    <div className="showcase reveal" aria-hidden="true">
+      <div className="showcase__side showcase__side--l"><Media kind="brand" /></div>
+      <div className="showcase__side showcase__side--r"><Media kind="chart" /></div>
+      <div className="frame">
+        <div className="frame__bar">
+          <span className="frame__dots"><i /><i /><i /></span>
+          <span className="frame__url">kaveri-foods · preview</span>
+          <span className="frame__live"><i /> live</span>
+        </div>
+        <div className="frame__page">
+          <div className="site__nav"><b>Kaveri</b><span>Menu</span><span>Stores</span><span>Track</span><em>Order</em></div>
+          <div className="site__body">
+            <div>
+              <p className="site__kicker">Open till 11 pm</p>
+              <p className="site__h">Dinner, ordered in one screen.</p>
+              <p className="site__p">Pick, pay and track. No forms to fill twice.</p>
+              <div className="site__btns"><em>Start an order</em><span>See the menu</span></div>
+            </div>
+            <div className="site__phone">
+              <div className="mock__bar"><i /><i /><i /></div>
+              <div className="mock__rows"><b /><b /><b /><b className="short" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ProjectCard({ p, layout }: { p: Project; layout: 'wide' | 'tall' | 'row' }) {
+  return (
+    <article className={`card card--${layout} reveal`}>
+      <div className="card__media"><Media kind={p.media} /></div>
+      <div className="card__info">
+        <p className="card__kind">{p.kind} · {p.year}</p>
+        <h3>{p.title}</h3>
+        <p className="card__body">{p.body}</p>
+        {p.stats && (
+          <dl className="card__stats">
+            {p.stats.map((s) => <div key={s.label}><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
+          </dl>
+        )}
+        <div className="card__foot">
+          <a className="link" href="#work">Case study <Arrow /></a>
+          <span className={`tag tag--${p.status.replace(' ', '-').toLowerCase()}`}>{p.status}</span>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+export function Work() {
+  const [first, second, ...rest] = PROJECTS
+  return (
+    <Section id="work" num="01" label="Work" title="Selected work" lede="Four projects across software, branding and marketing. Placeholder figures.">
+      <div className="bento">
+        <ProjectCard p={first} layout="wide" />
+        <ProjectCard p={second} layout="tall" />
+        <div className="bento__stack">
+          {rest.map((p) => <ProjectCard key={p.title} p={p} layout="row" />)}
+        </div>
+      </div>
     </Section>
   )
 }
@@ -184,35 +233,29 @@ export function Services() {
             <span className="service__num">{String(i + 1).padStart(2, '0')}</span>
             <h3>{s.title}</h3>
             <p>{s.body}</p>
-            <ul>{s.items.map((it) => <li key={it}>{it}</li>)}</ul>
+            <ul className="service__chips">{s.items.map((it) => <li key={it}>{it}</li>)}</ul>
           </article>
         ))}
       </div>
-
+      <p className="services__after reveal"><Star className="sec__star" /> After launch we stay on: hosting, updates and a short monthly report.</p>
     </Section>
   )
 }
 
-/* ---------- Case studies ---------- */
-export function Cases() {
-  const f = FEATURED_CASE
+/* ---------- Client quotes ---------- */
+export function Quotes() {
   return (
-    <Section id="cases" num="03" label="Case study" title="One question, answered well">
-      <article className="feature reveal">
-        <p className="feature__client">{f.client} <span>/</span> {f.area}</p>
-        <h3>{f.title}</h3>
-        <div className="feature__grid">
-          <div>
-            <p>{f.body}</p>
-            <a className="link" href="#cases">Read the case study <Arrow /></a>
-          </div>
-          <dl className="stats">
-            {f.stats.map((s) => <div key={s.label}><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
-          </dl>
-        </div>
-        <p className="note">Placeholder figures.</p>
-      </article>
-
+    <Section id="clients" num="03" label="Clients" title="What clients say">
+      <div className="quotes">
+        {QUOTES.map((q) => (
+          <figure key={q.name} className="quote-card reveal">
+            <Star className="quote-card__star" />
+            <blockquote>{q.text}</blockquote>
+            <figcaption><b>{q.name}</b><span>{q.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="note note--center">Placeholder quotes.</p>
     </Section>
   )
 }
@@ -286,8 +329,11 @@ export function Contact() {
   return (
     <Section
       id="contact" num="06" label="Contact" title="Start a project" className="contact"
-      lede={<>Tell us what you need. We reply within two working days, or write to <a className="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
+      lede={<>Tell us what you need, or write to <a className="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
     >
+      <dl className="facts reveal">
+        {FACTS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
       <div className="contact__grid">
         {status === 'sent' ? (
           <div className="form form--done reveal is-in" role="status">
