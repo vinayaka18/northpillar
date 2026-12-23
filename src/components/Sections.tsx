@@ -185,36 +185,11 @@ function Media({ kind }: { kind: Project['media'] }) {
 }
 
 export function Work() {
-  const [active, setActive] = useState<number | null>(null)
-  const preview = useRef<HTMLDivElement>(null)
-  const pos = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0 })
-
-  useEffect(() => () => cancelAnimationFrame(pos.current.raf), [])
-
-  const follow = (e: React.MouseEvent) => {
-    const p = pos.current
-    p.tx = e.clientX
-    p.ty = e.clientY
-    if (p.raf) return
-    const step = () => {
-      p.x += (p.tx - p.x) * 0.18
-      p.y += (p.ty - p.y) * 0.18
-      preview.current?.style.setProperty('transform', `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`)
-      p.raf = Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > 0.5 ? requestAnimationFrame(step) : 0
-    }
-    p.raf = requestAnimationFrame(step)
-  }
-
-  const enter = (i: number, e: React.MouseEvent) => {
-    if (active === null) { pos.current.x = e.clientX; pos.current.y = e.clientY }
-    setActive(i)
-  }
-
   return (
     <Section id="work" num="01" title="Selected work">
-      <ul className={`work${active !== null ? ' is-hovering' : ''}`} onMouseMove={follow} onMouseLeave={() => setActive(null)}>
+      <ul className="work">
         {PROJECTS.map((p, i) => (
-          <li key={p.title} className={`work__row reveal${active === i ? ' is-active' : ''}`} onMouseEnter={(e) => enter(i, e)}>
+          <li key={p.title} className="work__row reveal">
             <a href="#work">
               <span className="work__idx">{String(i + 1).padStart(2, '0')}</span>
               <span className="work__title">{p.title}</span>
@@ -227,14 +202,6 @@ export function Work() {
           </li>
         ))}
       </ul>
-
-      <div className={`work__preview${active !== null ? ' is-on' : ''}`} ref={preview} aria-hidden="true">
-        <div className="work__preview-inner">
-          {PROJECTS.map((p, i) => (
-            <div key={p.title} className={`work__slide${active === i ? ' is-on' : ''}`}><Media kind={p.media} /></div>
-          ))}
-        </div>
-      </div>
     </Section>
   )
 }

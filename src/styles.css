@@ -245,8 +245,7 @@ a:hover .arrow { transform: translateX(4px); }
 
 /* ---------- Work list ---------- */
 .work { border-top: 1px solid var(--line); }
-.work__row { border-bottom: 1px solid var(--line); transition: opacity .35s var(--ease); }
-.work.is-hovering .work__row:not(.is-active) { opacity: .35; }
+.work__row { border-bottom: 1px solid var(--line); }
 .work__row > a {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr) 170px 92px 56px 24px;
@@ -261,7 +260,9 @@ a:hover .arrow { transform: translateX(4px); }
   letter-spacing: -0.025em;
   transition: transform .4s var(--ease);
 }
-.work__row.is-active .work__title { transform: translateX(10px); }
+.work__row:hover .work__title { transform: translateX(10px); }
+.work__row .arrow { color: var(--text-3); transition: color .25s var(--ease), transform .25s var(--ease); }
+.work__row:hover .arrow { color: var(--text); }
 .work__body { color: var(--text-2); font-size: 15px; line-height: 22px; max-width: 56ch; }
 .work__tags { font-size: 14px; color: var(--text-2); }
 .tag {
@@ -274,24 +275,6 @@ a:hover .arrow { transform: translateX(4px); }
 .tag--live::before { background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.8); }
 .tag--in-build::before { background: transparent; border: 1px solid #fff; }
 .work__media-inline { display: none; }
-
-.work__preview {
-  position: fixed; left: 0; top: 0; z-index: 40;
-  width: 360px; height: 240px;
-  margin: -120px 0 0 32px;
-  pointer-events: none;
-}
-.work__preview-inner {
-  position: relative; width: 100%; height: 100%;
-  border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden;
-  background: var(--surface);
-  opacity: 0; transform: scale(.9) rotate(-2deg);
-  transition: opacity .3s var(--ease), transform .45s var(--ease);
-}
-.work__preview.is-on .work__preview-inner { opacity: 1; transform: none; }
-.work__slide { position: absolute; inset: 0; opacity: 0; transition: opacity .3s var(--ease); }
-.work__slide.is-on { opacity: 1; }
-.work__slide .media { width: 100%; height: 100%; }
 
 /* Placeholder visuals: replace with project imagery */
 .media { display: grid; place-items: center; overflow: hidden; }
@@ -534,7 +517,6 @@ a:hover .arrow { transform: translateX(4px); }
   .work__year { display: none; }
   .work__media-inline { display: block; padding: 0 0 24px 56px; }
   .work__media-inline .media { aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 4px; }
-  .work__preview { display: none; }
 
   .services, .steps, .feature__grid, .handover { grid-template-columns: 1fr; }
   .service, .service + .service { padding: 28px 0 32px; border-left: 0; }
