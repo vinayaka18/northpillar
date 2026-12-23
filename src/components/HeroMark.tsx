@@ -3,7 +3,7 @@ import { MARK } from '../logo'
 
 /*
  * The hero monogram with a Vercel-style rim light, in brand colours:
- * a Jet Black mark lit at the edges in Brass.
+ * a Jet Black mark lit at the edges in white.
  *
  * The light only reacts while the cursor is within ACTIVE_RADIUS of the
  * mark. Outside that circle it eases back to an even glow from the centre.
@@ -30,7 +30,7 @@ const R_REST = 300 // light radius at rest: wide enough to light every edge even
 const ACTIVE_RADIUS = 210 // cursor must be this close to the centre (SVG units, ≈ 1.75× the mark's half-width)
 
 const JET = '#111111'
-const BRASS = '#B08D57'
+const LIGHT = '#FFFFFF'
 
 export function HeroMark() {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
@@ -140,18 +140,18 @@ export function HeroMark() {
         </defs>
 
         {/* 1. ambient halo */}
-        <use href={`#${id('np')}`} fill={BRASS} filter={url('halo')} opacity="0.22" />
+        <use href={`#${id('np')}`} fill={LIGHT} filter={url('halo')} opacity="0.12" />
 
         {/* 2. directed light */}
         <g mask={url('mask')}>
-          <use href={`#${id('np')}`} fill={BRASS} filter={url('halo')} />
-          <use href={`#${id('np')}`} fill={BRASS} filter={url('mid')} />
-          <use href={`#${id('np')}`} fill={BRASS} filter={url('rim')} />
+          <use href={`#${id('np')}`} fill={LIGHT} filter={url('halo')} />
+          <use href={`#${id('np')}`} fill={LIGHT} filter={url('mid')} opacity="0.8" />
+          <use href={`#${id('np')}`} fill={LIGHT} filter={url('rim')} />
         </g>
 
         {/* 3. the mark */}
         <use href={`#${id('np')}`} fill={JET} />
-        <use href={`#${id('np')}`} fill="none" stroke={BRASS} strokeOpacity="0.18" strokeWidth="0.6" />
+        <use href={`#${id('np')}`} fill="none" stroke={LIGHT} strokeOpacity="0.08" strokeWidth="0.6" />
       </svg>
     </div>
   )
