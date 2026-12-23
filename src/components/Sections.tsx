@@ -1,14 +1,36 @@
-import { useEffect, useState } from 'react'
-import { CASES, CLIENTS, EMAIL, FEATURED_CASE, FOOTER_COLS, HERO_LINES, NAV, PROJECTS, SERVICES, STEPS, type Project } from '../data'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import {
+  CLIENTS, EMAIL, FAQ, FEATURED_CASE, FOOTER_COLS, NAV, PROJECTS, SERVICES, STEPS, type Project,
+} from '../data'
 import { HeroMark } from './HeroMark'
-import { Lockup, Mark, Wordmark } from './Logo'
+import { Mark, Wordmark } from './Logo'
 
-const Arrow = () => <span aria-hidden="true">→</span>
+const Arrow = () => <span className="arrow" aria-hidden="true">→</span>
+
+/** Four-point star: the Pole Star. */
+export const Star = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M8 0 9.3 6.7 16 8 9.3 9.3 8 16 6.7 9.3 0 8 6.7 6.7Z" fill="currentColor" />
+  </svg>
+)
+
+/** Local time in Bengaluru, updated each minute. */
+function useBengaluruTime() {
+  const fmt = () =>
+    new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date())
+  const [time, setTime] = useState(fmt)
+  useEffect(() => {
+    const t = setInterval(() => setTime(fmt()), 15_000)
+    return () => clearInterval(t)
+  }, [])
+  return time
+}
 
 /* ---------- Navigation ---------- */
 export function Nav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const time = useBengaluruTime()
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8)
@@ -28,8 +50,8 @@ export function Nav() {
           {NAV.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
         </nav>
         <div className="nav__actions">
-          <a className="btn btn--ghost btn--sm" href="#contact">Book a call</a>
-          <a className="btn btn--light btn--sm" href="#contact">Start a project</a>
+          <span className="nav__time">BLR {time}</span>
+          <a className="btn btn--light btn--sm" href="#contact">Start a project <Star className="btn__star" /></a>
           <button
             className="nav__toggle"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -42,78 +64,103 @@ export function Nav() {
         </div>
       </div>
       <nav className={`mobile-menu${open ? ' is-open' : ''}`} id="mobile-menu" aria-label="Mobile">
-        {NAV.map((n) => <a key={n.href} href={n.href} onClick={() => setOpen(false)}>{n.label}</a>)}
+        {[...NAV, { href: '#contact', label: 'Contact' }].map((n) => (
+          <a key={n.href} href={n.href} onClick={() => setOpen(false)}>{n.label}</a>
+        ))}
       </nav>
     </header>
   )
 }
 
-/* ---------- Hero ---------- */
-export function Hero() {
-  const [active, setActive] = useState(0)
-
+/* ---------- The pillar: a hairline down the page, filling as you scroll ---------- */
+export function Pillar() {
+  const fill = useRef<HTMLSpanElement>(null)
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const t = setInterval(() => setActive((i) => (i + 1) % HERO_LINES.length), 2800)
-    return () => clearInterval(t)
+    let raf = 0
+    const on = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        const p = max > 0 ? Math.min(1, window.scrollY / max) : 0
+        fill.current?.style.setProperty('transform', `scaleY(${p.toFixed(4)})`)
+      })
+    }
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    window.addEventListener('resize', on)
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); window.removeEventListener('resize', on) }
   }, [])
-
   return (
-    <section className="hero">
-      <a className="pill" href="#cases">
-        <span className="pill__tag">New</span>
-        <span className="pill__text">Case study: a faster checkout for a Bengaluru food brand</span>
-        <span className="pill__cta">
-          Read it
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
-        </span>
-      </a>
-
-      <div className="hero__grid">
-        <div className="hero__copy">
-          <h1>A steady direction, and the strength to build on it.</h1>
-          <div className="hero__ctas">
-            <a className="btn btn--light" href="#contact">Start a project</a>
-            <a className="btn btn--ghost" href="#work">See our work</a>
-          </div>
-        </div>
-
-        <HeroMark />
-
-        <ul className="hero__list" aria-label="What we do">
-          {HERO_LINES.map((l, i) => <li key={l} className={i === active ? 'is-active' : undefined}>{l}</li>)}
-        </ul>
-      </div>
-
-      <div className="clients" aria-label="Clients (placeholder names)">
-        {CLIENTS.map((c) => <span key={c.name} className={`client client--${c.style}`}>{c.name}</span>)}
-      </div>
-    </section>
-  )
-}
-
-/* ---------- Section heading ---------- */
-function Head({ eyebrow, title, link, lede }: { eyebrow: string; title: string; link?: [string, string]; lede?: string }) {
-  return (
-    <div className="section__head reveal">
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2>{title}</h2>
-      </div>
-      {link && <a className="link-arrow" href={link[1]}>{link[0]} <Arrow /></a>}
-      {lede && <p className="section__lede">{lede}</p>}
+    <div className="pillar" aria-hidden="true">
+      <Star className="pillar__star" />
+      <span className="pillar__fill" ref={fill} />
     </div>
   )
 }
 
-/* ---------- Work ---------- */
+/* ---------- Section frame: number on the pillar, title, optional aside ---------- */
+function Section({ id, num, title, aside, children, className = '' }: {
+  id: string; num: string; title: string; aside?: ReactNode; children: ReactNode; className?: string
+}) {
+  return (
+    <section className={`sec ${className}`} id={id}>
+      <header className="sec__head reveal">
+        <span className="sec__num">{num}</span>
+        <h2>{title}</h2>
+        {aside}
+      </header>
+      {children}
+    </section>
+  )
+}
+
+/* ---------- Hero ---------- */
+export function Hero() {
+  const time = useBengaluruTime()
+  return (
+    <section className="hero">
+      <div className="hero__meta">
+        <span>12.97° N, 77.59° E</span>
+        <span>Bengaluru · {time} IST</span>
+        <span className="status"><i /> Taking on projects for 2027</span>
+      </div>
+
+      <div className="hero__grid">
+        <h1 className="hero__title">
+          A steady direction, and the strength to build&nbsp;on&nbsp;it.
+        </h1>
+        <HeroMark />
+      </div>
+
+      <div className="hero__foot">
+        <p className="hero__intro">Software, branding and digital marketing.</p>
+        <div className="hero__ctas">
+          <a className="btn btn--light" href="#contact">Start a project <Star className="btn__star" /></a>
+          <a className="link" href="#work">See our work <Arrow /></a>
+        </div>
+      </div>
+
+      <p className="clients reveal">
+        <span className="clients__label">Trusted by</span>{' '}
+        {CLIENTS.map((c, i) => (
+          <span key={c}>
+            <b>{c}</b>{i < CLIENTS.length - 2 ? ', ' : i === CLIENTS.length - 2 ? ' and ' : '.'}
+          </span>
+        ))}
+        <span className="clients__note">Placeholder names.</span>
+      </p>
+    </section>
+  )
+}
+
+/* ---------- Work: numbered list with a preview that follows the cursor ---------- */
 const BARS = [32, 48, 41, 63, 58, 77, 86]
 
 function Media({ kind }: { kind: Project['media'] }) {
   switch (kind) {
     case 'app':
       return (
-        <div className="project__media media media--grid">
+        <div className="media media--grid">
           <div className="mock mock--app">
             <div className="mock__bar"><i /><i /><i /></div>
             <div className="mock__rows"><b /><b /><b /><b className="short" /></div>
@@ -121,22 +168,16 @@ function Media({ kind }: { kind: Project['media'] }) {
         </div>
       )
     case 'brand':
-      return (
-        <div className="project__media media media--stone">
-          <div className="mock mock--brand"><span>Aa</span><i /><i /><i /></div>
-        </div>
-      )
+      return <div className="media media--stone"><div className="mock mock--brand"><span>Aa</span><i /><i /><i /></div></div>
     case 'chart':
       return (
-        <div className="project__media media media--lines">
-          <div className="mock mock--chart">
-            {BARS.map((h, i) => <i key={i} style={{ ['--h' as string]: `${h}%` }} />)}
-          </div>
+        <div className="media media--lines">
+          <div className="mock mock--chart">{BARS.map((h, i) => <i key={i} style={{ ['--h' as string]: `${h}%` }} />)}</div>
         </div>
       )
     case 'site':
       return (
-        <div className="project__media media media--dark">
+        <div className="media media--dark">
           <div className="mock mock--site"><div className="mock__hero" /><div className="mock__cols"><i /><i /><i /></div></div>
         </div>
       )
@@ -144,36 +185,68 @@ function Media({ kind }: { kind: Project['media'] }) {
 }
 
 export function Work() {
+  const [active, setActive] = useState<number | null>(null)
+  const preview = useRef<HTMLDivElement>(null)
+  const pos = useRef({ x: 0, y: 0, tx: 0, ty: 0, raf: 0 })
+
+  useEffect(() => () => cancelAnimationFrame(pos.current.raf), [])
+
+  const follow = (e: React.MouseEvent) => {
+    const p = pos.current
+    p.tx = e.clientX
+    p.ty = e.clientY
+    if (p.raf) return
+    const step = () => {
+      p.x += (p.tx - p.x) * 0.18
+      p.y += (p.ty - p.y) * 0.18
+      preview.current?.style.setProperty('transform', `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`)
+      p.raf = Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > 0.5 ? requestAnimationFrame(step) : 0
+    }
+    p.raf = requestAnimationFrame(step)
+  }
+
+  const enter = (i: number, e: React.MouseEvent) => {
+    if (active === null) { pos.current.x = e.clientX; pos.current.y = e.clientY }
+    setActive(i)
+  }
+
   return (
-    <section className="section" id="work">
-      <Head eyebrow="Selected work" title="What we have built recently" link={['All projects', '#work']} />
-      <div className="projects">
-        {PROJECTS.map((p) => (
-          <article key={p.title} className={`project${p.large ? ' project--lg' : ''} reveal`}>
-            <Media kind={p.media} />
-            <div className="project__meta">
-              <div>
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
-              </div>
-              <ul className="tags">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-            </div>
-          </article>
+    <Section id="work" num="01" title="Selected work">
+      <ul className={`work${active !== null ? ' is-hovering' : ''}`} onMouseMove={follow} onMouseLeave={() => setActive(null)}>
+        {PROJECTS.map((p, i) => (
+          <li key={p.title} className={`work__row reveal${active === i ? ' is-active' : ''}`} onMouseEnter={(e) => enter(i, e)}>
+            <a href="#work">
+              <span className="work__idx">{String(i + 1).padStart(2, '0')}</span>
+              <span className="work__title">{p.title}</span>
+              <span className="work__tags">{p.tags.slice(0, -1).join(' · ')}</span>
+              <span className={`tag tag--${p.status.replace(' ', '-').toLowerCase()}`}>{p.status}</span>
+              <span className="work__year">{p.tags[p.tags.length - 1]}</span>
+              <Arrow />
+            </a>
+            <div className="work__media-inline" aria-hidden="true"><Media kind={p.media} /></div>
+          </li>
         ))}
+      </ul>
+
+      <div className={`work__preview${active !== null ? ' is-on' : ''}`} ref={preview} aria-hidden="true">
+        <div className="work__preview-inner">
+          {PROJECTS.map((p, i) => (
+            <div key={p.title} className={`work__slide${active === i ? ' is-on' : ''}`}><Media kind={p.media} /></div>
+          ))}
+        </div>
       </div>
-    </section>
+    </Section>
   )
 }
 
-/* ---------- Services ---------- */
+/* ---------- Services + handover ---------- */
 export function Services() {
   return (
-    <section className="section" id="services">
-      <Head
-        eyebrow="Services"
-        title="Three disciplines, one team"
-        lede="Most problems cross a line between code, brand and marketing. We keep all three in the same room so nothing is lost in the handover."
-      />
+    <Section
+      id="services"
+      num="02"
+      title="Three disciplines, one team"
+    >
       <div className="services">
         {SERVICES.map((s, i) => (
           <article key={s.title} className="service reveal">
@@ -184,7 +257,8 @@ export function Services() {
           </article>
         ))}
       </div>
-    </section>
+
+    </Section>
   )
 }
 
@@ -192,89 +266,167 @@ export function Services() {
 export function Cases() {
   const f = FEATURED_CASE
   return (
-    <section className="section" id="cases">
-      <Head eyebrow="Case studies" title="The question, the choice, the result" link={['All case studies', '#cases']} />
-
-      <article className="case case--feature reveal">
-        <div className="case__body">
-          <p className="case__client">{f.client} <span>·</span> {f.area}</p>
-          <h3>{f.title}</h3>
-          <p>{f.body}</p>
-          <a className="link-arrow" href="#cases">Read the case study <Arrow /></a>
+    <Section id="cases" num="03" title="Case study">
+      <article className="feature reveal">
+        <p className="feature__client">{f.client} <span>/</span> {f.area}</p>
+        <h3>{f.title}</h3>
+        <div className="feature__grid">
+          <div>
+            <p>{f.body}</p>
+            <a className="link" href="#cases">Read the case study <Arrow /></a>
+          </div>
+          <dl className="stats">
+            {f.stats.map((s) => <div key={s.label}><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
+          </dl>
         </div>
-        <dl className="case__stats">
-          {f.stats.map((s) => <div key={s.label}><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
-          <p className="case__note">Placeholder figures. Replace with measured results, the period and who was measured.</p>
-        </dl>
+        <p className="note">Placeholder figures.</p>
       </article>
 
-      <div className="cases">
-        {CASES.map((c) => (
-          <article key={c.title} className="case reveal">
-            <p className="case__client">{c.client} <span>·</span> {c.area}</p>
-            <h3>{c.title}</h3>
-            <p>{c.body}</p>
-            <a className="link-arrow" href="#cases">Read more <Arrow /></a>
-          </article>
-        ))}
-      </div>
-    </section>
+    </Section>
   )
 }
 
-/* ---------- Process + quote ---------- */
+/* ---------- Process, FAQ, quote ---------- */
 export function Process() {
   return (
-    <>
-      <section className="section" id="process">
-        <Head eyebrow="How we work" title="Ask first, then build" />
-        <ol className="steps">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="reveal">
-              <span>{String(i + 1).padStart(2, '0')}</span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="section quote reveal">
-        <blockquote>
-          <p>“They asked better questions about our customers than we did. The new checkout came out of the first week of conversations.”</p>
-          <footer><strong>Client name</strong><span>Founder, Kaveri Foods (placeholder)</span></footer>
-        </blockquote>
-      </section>
-    </>
+    <Section id="process" num="04" title="Ask first, then build">
+      <ol className="steps">
+        {STEPS.map((s, i) => (
+          <li key={s.title} className={`reveal${'ongoing' in s && s.ongoing ? ' is-ongoing' : ''}`}>
+            <span className="steps__num">{String(i + 1).padStart(2, '0')}{'ongoing' in s && s.ongoing && <em><i /> Ongoing</em>}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </Section>
   )
 }
 
-/* ---------- CTA + footer ---------- */
-export function Cta() {
+export function Faq() {
   return (
-    <section className="cta" id="contact">
-      <div className="cta__inner reveal">
-        <div className="cta__copy">
-          <h2>What should you do next?</h2>
-          <p>Tell us what is slowing your business down. We will reply within two working days with one practical next step.</p>
-          <div className="hero__ctas">
-            <a className="btn btn--light" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <a className="btn btn--ghost" href="#contact">Book a 30-minute call</a>
-          </div>
-        </div>
-        <div className="cta__pattern" aria-hidden="true" />
+    <Section id="faq" num="05" title="Questions">
+      <div className="faq">
+        {FAQ.map((f) => (
+          <details key={f.q} className="reveal">
+            <summary>{f.q}<span className="faq__icon" aria-hidden="true" /></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
       </div>
-    </section>
+
+    </Section>
+  )
+}
+
+/* ---------- Contact + footer ---------- */
+const SERVICE_OPTIONS = ['Software', 'Branding', 'Marketing']
+
+/**
+ * Contact form, handled by Netlify Forms. Netlify finds the form through the
+ * hidden static copy in index.html (same name and fields); this one posts to it.
+ */
+export function Contact() {
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const form = e.currentTarget
+    setStatus('sending')
+    try {
+      const data = new FormData(form)
+      // Several checkboxes share one name; send them as one readable line
+      const services = data.getAll('services').join(', ')
+      data.delete('services')
+      data.set('services', services)
+      const res = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  return (
+    <Section id="contact" num="06" title="Start a project" className="contact">
+      <div className="contact__grid">
+        <div className="contact__side reveal">
+          <p>Tell us what you need. We reply within two working days.</p>
+          <a className="link" href={`mailto:${EMAIL}`}>{EMAIL} <Arrow /></a>
+        </div>
+
+        {status === 'sent' ? (
+          <div className="form form--done reveal is-in" role="status">
+            <Star className="form__star" />
+            <h3>Thank you.</h3>
+            <p>We will be in touch within two working days.</p>
+            <button type="button" className="link" onClick={() => setStatus('idle')}>Send another <Arrow /></button>
+          </div>
+        ) : (
+          <form className="form reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={submit}>
+            <input type="hidden" name="form-name" value="contact" />
+            <p className="form__trap"><label>Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
+
+            <div className="form__row">
+              <label className="field">
+                <span>Name</span>
+                <input id="contact-name" name="name" type="text" autoComplete="name" required />
+              </label>
+              <label className="field">
+                <span>Email</span>
+                <input id="contact-email" name="email" type="email" autoComplete="email" required />
+              </label>
+            </div>
+
+            <label className="field">
+              <span>Company <em>optional</em></span>
+              <input id="contact-company" name="company" type="text" autoComplete="organization" />
+            </label>
+
+            <fieldset className="field chips">
+              <legend>What do you need?</legend>
+              <div>
+                {SERVICE_OPTIONS.map((o) => (
+                  <label key={o} className="chip">
+                    <input id={`contact-service-${o.toLowerCase()}`} type="checkbox" name="services" value={o} />
+                    <span>{o}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <label className="field">
+              <span>Message</span>
+              <textarea id="contact-message" name="message" rows={4} required placeholder="What should we know?" />
+            </label>
+
+            <div className="form__foot">
+              <button className="btn btn--light" type="submit" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending…' : 'Send'} <Star className="btn__star" />
+              </button>
+              {status === 'error' && (
+                <p className="form__error" role="alert">That did not send. Please try again, or email {EMAIL}.</p>
+              )}
+            </div>
+          </form>
+        )}
+      </div>
+    </Section>
   )
 }
 
 export function Footer() {
   return (
     <footer className="footer">
+      <div className="footer__pattern" aria-hidden="true" />
       <div className="footer__inner">
         <div className="footer__brand">
-          <Lockup className="footer__lockup" />
-          <p>Software development, branding and digital marketing from Bengaluru.</p>
+          <p className="footer__built"><Star className="footer__star" /> Built in Bengaluru, India.</p>
         </div>
         <div className="footer__cols">
           {FOOTER_COLS.map((c) => (
@@ -285,8 +437,9 @@ export function Footer() {
           ))}
         </div>
       </div>
+      <Wordmark className="footer__word" />
       <div className="footer__base">
-        <span>© 2026 The North Pillar. Bengaluru, India.</span>
+        <span>© 2026 The North Pillar</span>
         <span>@thenorthpillar · thenorthpillar.com</span>
       </div>
     </footer>

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import { Cases, Cta, Footer, Hero, Nav, Process, Services, Work } from './components/Sections'
+import { Cases, Contact, Faq, Footer, Hero, Nav, Pillar, Process, Services, Work } from './components/Sections'
 
-/** Fade sections in as they scroll into view, with a small stagger inside each group. */
+/** Fade blocks in as they scroll into view, with a small stagger inside each group. */
 function useReveal() {
   useEffect(() => {
     const els = document.querySelectorAll<HTMLElement>('.reveal')
@@ -30,13 +30,15 @@ export default function App() {
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Nav />
-      <main id="main">
+      <main id="main" className="page">
+        <Pillar />
         <Hero />
         <Work />
         <Services />
         <Cases />
         <Process />
-        <Cta />
+        <Faq />
+        <Contact />
       </main>
       <Footer />
     </>
