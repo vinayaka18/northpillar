@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   CLIENTS, EMAIL, FACTS, FOOTER_COLS, NAV, PROJECTS, QUOTES, SERVICES, STEPS, WHATSAPP, whatsappLink, type Project,
 } from '../data'
@@ -167,21 +167,77 @@ function Media({ kind }: { kind: NonNullable<Project['media']> }) {
   }
 }
 
-/** A project in a browser frame under the hero, with two more peeking in at the sides. */
+const host = (url = '') => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+
+/**
+ * Client sites in browser frames under the hero. The centre one links to the site;
+ * the faded pages on either side slide into the centre when clicked.
+ */
 function Showcase() {
-  const [main, left, right] = PROJECTS.filter((p) => p.image)
+  const slides = PROJECTS.filter((p) => p.image)
+  const n = slides.length
+  const [active, setActive] = useState(0)
+  const touchX = useRef<number | null>(null)
+  const go = (i: number) => setActive(((i % n) + n) % n)
+
+  // Position relative to the active slide: 0 centre, -1 left, 1 right, 2 tucked away behind
+  const pos = (i: number) => {
+    const d = (i - active + n) % n
+    return d === 0 ? 0 : d === 1 ? 1 : d === n - 1 ? -1 : 2
+  }
+
   return (
-    <div className="showcase reveal">
-      <div className="showcase__side showcase__side--l" aria-hidden="true"><img src={left.image} alt="" loading="lazy" /></div>
-      <div className="showcase__side showcase__side--r" aria-hidden="true"><img src={right.image} alt="" loading="lazy" /></div>
-      <a className="frame" href={main.url} target="_blank" rel="noopener noreferrer">
-        <div className="frame__bar">
-          <span className="frame__dots"><i /><i /><i /></span>
-          <span className="frame__url">{main.url?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
-          <span className="frame__live"><i /> live</span>
+    <div
+      className="showcase reveal"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Client websites"
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') go(active - 1)
+        if (e.key === 'ArrowRight') go(active + 1)
+      }}
+      onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
+      onTouchEnd={(e) => {
+        if (touchX.current === null) return
+        const dx = e.changedTouches[0].clientX - touchX.current
+        if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1))
+        touchX.current = null
+      }}
+    >
+      <div className="showcase__stage">
+        {slides.map((p, i) => {
+          const at = pos(i)
+          const inner = (
+            <>
+              <div className="frame__bar">
+                <span className="frame__dots"><i /><i /><i /></span>
+                <span className="frame__url">{host(p.url)}</span>
+                <span className="frame__live"><i /> live</span>
+              </div>
+              <img className="frame__shot" src={p.image} alt={at === 0 ? `${p.title} website` : ''} />
+            </>
+          )
+          return (
+            <div key={p.title} className="slide" data-pos={at} aria-hidden={at === 2}>
+              {at === 0 ? (
+                <a className="frame" href={p.url} target="_blank" rel="noopener noreferrer">{inner}</a>
+              ) : (
+                <button className="frame" type="button" tabIndex={at === 2 ? -1 : 0} onClick={() => go(i)} aria-label={`Show ${p.title}`}>
+                  {inner}
+                </button>
+              )}
+            </div>
+          )
+        })}
+      </div>
+      <div className="showcase__nav">
+        <span className="showcase__name">{slides[active].title}</span>
+        <div className="showcase__dots">
+          {slides.map((p, i) => (
+            <button key={p.title} type="button" aria-label={`Show ${p.title}`} aria-current={i === active} onClick={() => go(i)} />
+          ))}
         </div>
-        <img className="frame__shot" src={main.image} alt={`${main.title} website`} />
-      </a>
+      </div>
     </div>
   )
 }
@@ -212,17 +268,15 @@ function ProjectCard({ p, layout, flip = false }: { p: Project; layout: 'wide' |
 }
 
 export function Work() {
-  const [first, second, third, fourth, ...more] = PROJECTS
+  const [first, ...rest] = PROJECTS
+  const pair = rest.slice(0, 2)
+  const more = rest.slice(2)
   return (
     <Section id="work" num="01" label="Work" title="Selected work" lede="A few of the websites we have built for clients.">
       <div className="bento">
         <ProjectCard p={first} layout="wide" />
-        <ProjectCard p={second} layout="tall" />
-        <div className="bento__stack">
-          <ProjectCard p={third} layout="row" />
-          <ProjectCard p={fourth} layout="row" />
-        </div>
-        {more.map((p) => <ProjectCard key={p.title} p={p} layout="wide" flip />)}
+        {pair.map((p) => <ProjectCard key={p.title} p={p} layout="tall" />)}
+        {more.map((p, i) => <ProjectCard key={p.title} p={p} layout="wide" flip={i % 2 === 0} />)}
       </div>
     </Section>
   )
