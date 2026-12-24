@@ -1,11 +1,29 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import {
-  CLIENTS, EMAIL, FACTS, FAQ, FOOTER_COLS, NAV, PROJECTS, QUOTES, SERVICES, STEPS, type Project,
+  CLIENTS, EMAIL, FACTS, FOOTER_COLS, NAV, PROJECTS, QUOTES, SERVICES, STEPS, WHATSAPP, whatsappLink, type Project,
 } from '../data'
 import { HeroMark } from './HeroMark'
 import { Mark, Wordmark } from './Logo'
 
 const Arrow = () => <span className="arrow" aria-hidden="true">→</span>
+const ArrowOut = () => <span className="arrow arrow--out" aria-hidden="true">↗</span>
+
+/** WhatsApp glyph. */
+const WhatsAppIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+    <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z" />
+  </svg>
+)
+
+/** Floating WhatsApp button. Hidden until a number is set in data.ts. */
+export function WhatsAppFab() {
+  if (!WHATSAPP) return null
+  return (
+    <a className="wa-fab" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+      <WhatsAppIcon className="wa-fab__icon" />
+    </a>
+  )
+}
 
 /** Four-point star: the Pole Star. */
 export const Star = ({ className }: { className?: string }) => (
@@ -111,7 +129,7 @@ export function Hero() {
       <Showcase />
 
       <div className="clients reveal">
-        <p className="clients__label">Trusted by teams across India <span>(placeholder names)</span></p>
+        <p className="clients__label">Trusted by</p>
         <ul>{CLIENTS.map((c) => <li key={c}>{c}</li>)}</ul>
       </div>
     </section>
@@ -121,7 +139,7 @@ export function Hero() {
 /* ---------- Work: numbered list with a preview that follows the cursor ---------- */
 const BARS = [32, 48, 41, 63, 58, 77, 86]
 
-function Media({ kind }: { kind: Project['media'] }) {
+function Media({ kind }: { kind: NonNullable<Project['media']> }) {
   switch (kind) {
     case 'app':
       return (
@@ -151,32 +169,19 @@ function Media({ kind }: { kind: Project['media'] }) {
 
 /** A project in a browser frame under the hero, with two more peeking in at the sides. */
 function Showcase() {
+  const [main, left, right] = PROJECTS.filter((p) => p.image)
   return (
-    <div className="showcase reveal" aria-hidden="true">
-      <div className="showcase__side showcase__side--l"><Media kind="brand" /></div>
-      <div className="showcase__side showcase__side--r"><Media kind="chart" /></div>
-      <div className="frame">
+    <div className="showcase reveal">
+      <div className="showcase__side showcase__side--l" aria-hidden="true"><img src={left.image} alt="" loading="lazy" /></div>
+      <div className="showcase__side showcase__side--r" aria-hidden="true"><img src={right.image} alt="" loading="lazy" /></div>
+      <a className="frame" href={main.url} target="_blank" rel="noopener noreferrer">
         <div className="frame__bar">
           <span className="frame__dots"><i /><i /><i /></span>
-          <span className="frame__url">kaveri-foods · preview</span>
+          <span className="frame__url">{main.url?.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</span>
           <span className="frame__live"><i /> live</span>
         </div>
-        <div className="frame__page">
-          <div className="site__nav"><b>Kaveri</b><span>Menu</span><span>Stores</span><span>Track</span><em>Order</em></div>
-          <div className="site__body">
-            <div>
-              <p className="site__kicker">Open till 11 pm</p>
-              <p className="site__h">Dinner, ordered in one screen.</p>
-              <p className="site__p">Pick, pay and track. No forms to fill twice.</p>
-              <div className="site__btns"><em>Start an order</em><span>See the menu</span></div>
-            </div>
-            <div className="site__phone">
-              <div className="mock__bar"><i /><i /><i /></div>
-              <div className="mock__rows"><b /><b /><b /><b className="short" /></div>
-            </div>
-          </div>
-        </div>
-      </div>
+        <img className="frame__shot" src={main.image} alt={`${main.title} website`} />
+      </a>
     </div>
   )
 }
@@ -184,19 +189,22 @@ function Showcase() {
 function ProjectCard({ p, layout }: { p: Project; layout: 'wide' | 'tall' | 'row' }) {
   return (
     <article className={`card card--${layout} reveal`}>
-      <div className="card__media"><Media kind={p.media} /></div>
+      <div className="card__media">
+        {p.image ? <img src={p.image} alt={`${p.title} website`} loading="lazy" /> : <Media kind={p.media ?? 'site'} />}
+      </div>
       <div className="card__info">
-        <p className="card__kind">{p.kind} · {p.year}</p>
+        <p className="card__kind">{p.kind}</p>
         <h3>{p.title}</h3>
         <p className="card__body">{p.body}</p>
-        {p.stats && (
-          <dl className="card__stats">
-            {p.stats.map((s) => <div key={s.label}><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
-          </dl>
-        )}
         <div className="card__foot">
-          <a className="link" href="#work">Case study <Arrow /></a>
-          <span className={`tag tag--${p.status.replace(' ', '-').toLowerCase()}`}>{p.status}</span>
+          {p.url ? (
+            <a className="link" href={p.url} target="_blank" rel="noopener noreferrer">
+              Visit site <ArrowOut />
+            </a>
+          ) : (
+            <span className="card__note"><Star className="sec__star" /> {p.note}</span>
+          )}
+          {p.url && <span className="tag tag--live">Live</span>}
         </div>
       </div>
     </article>
@@ -206,7 +214,7 @@ function ProjectCard({ p, layout }: { p: Project; layout: 'wide' | 'tall' | 'row
 export function Work() {
   const [first, second, ...rest] = PROJECTS
   return (
-    <Section id="work" num="01" label="Work" title="Selected work" lede="Four projects across software, branding and marketing. Placeholder figures.">
+    <Section id="work" num="01" label="Work" title="Selected work" lede="A few of the websites we have built for clients.">
       <div className="bento">
         <ProjectCard p={first} layout="wide" />
         <ProjectCard p={second} layout="tall" />
@@ -255,12 +263,11 @@ export function Quotes() {
           </figure>
         ))}
       </div>
-      <p className="note note--center">Placeholder quotes.</p>
     </Section>
   )
 }
 
-/* ---------- Process, FAQ, quote ---------- */
+/* ---------- Process ---------- */
 export function Process() {
   return (
     <Section id="process" num="04" label="Process" title="Ask first, then build">
@@ -273,22 +280,6 @@ export function Process() {
           </li>
         ))}
       </ol>
-    </Section>
-  )
-}
-
-export function Faq() {
-  return (
-    <Section id="faq" num="05" label="FAQ" title="Questions">
-      <div className="faq">
-        {FAQ.map((f) => (
-          <details key={f.q} className="reveal">
-            <summary>{f.q}<span className="faq__icon" aria-hidden="true" /></summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
-      </div>
-
     </Section>
   )
 }
@@ -328,9 +319,16 @@ export function Contact() {
 
   return (
     <Section
-      id="contact" num="06" label="Contact" title="Start a project" className="contact"
+      id="contact" num="05" label="Contact" title="Start a project" className="contact"
       lede={<>Tell us what you need, or write to <a className="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</>}
     >
+      {WHATSAPP && (
+        <div className="contact__wa reveal">
+          <a className="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon className="btn__wa" /> Chat on WhatsApp
+          </a>
+        </div>
+      )}
       <dl className="facts reveal">
         {FACTS.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>

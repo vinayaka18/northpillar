@@ -1,5 +1,4 @@
-// Placeholder content for the preview. Replace with real clients, work and results.
-// Keep it short: one idea per line.
+// Site content. Keep it short: one idea per line.
 
 export const NAV = [
   { href: '#work', label: 'Work' },
@@ -7,27 +6,39 @@ export const NAV = [
   { href: '#process', label: 'Process' },
 ]
 
-export const CLIENTS = ['Kaveri Foods', 'Halli Mart', 'Indus Ledger', 'Nimbus Health', 'Tara Living', 'Ashwa Motors']
+export const CLIENTS = ['Grow Soccial', 'Kala Studio', 'Kyurio', 'NKB Shot Fifty', 'Grafitec', 'Innovative Multiplex']
 
 export type Project = {
   title: string
-  kind: string // discipline · sector
+  kind: string // what we made · who it is for
   body: string
-  media: 'app' | 'brand' | 'chart' | 'site'
-  status: 'Live' | 'In build' | 'Retainer'
-  year: string
-  stats?: { value: string; label: string }[]
+  image?: string // screenshot in public/work
+  media?: 'app' | 'brand' | 'chart' | 'site' // drawn placeholder when there is no screenshot
+  url?: string
+  note?: string // a fact from the client, shown instead of a link
 }
 
 export const PROJECTS: Project[] = [
   {
-    title: 'Kaveri Foods', kind: 'Software · Food delivery', media: 'app', status: 'Live', year: '2026',
-    body: 'Customers were leaving at the address form. We cut checkout to one screen.',
-    stats: [{ value: '+00%', label: 'Checkout completion' }, { value: '00s', label: 'Time to order' }, { value: '0.0×', label: 'Repeat orders' }],
+    title: 'NKB Shot Fifty', kind: 'Website · Podcast and content studio',
+    body: 'A website for a podcast and content studio in HSR Layout, Bengaluru: spaces, services and bookings in one place.',
+    image: 'work/nkbshotfifty.jpg', url: 'https://www.nkbshotfifty.com/',
   },
-  { title: 'Tara Living', kind: 'Branding · Furniture', media: 'brand', status: 'In build', year: '2026', body: 'A name, mark and packaging system for a furniture label going national.' },
-  { title: 'Nimbus Health', kind: 'Marketing · Clinics', media: 'chart', status: 'Retainer', year: '2025', body: 'Search and social for six clinics, reported every month.' },
-  { title: 'Indus Ledger', kind: 'Software · Finance', media: 'site', status: 'Live', year: '2025', body: 'A dashboard that turns daily ledgers into one clear view.' },
+  {
+    title: 'Innovative Multiplex', kind: 'Website · Cinema',
+    body: 'Now showing, coming soon and private bookings for a multiplex, with tickets a tap away.',
+    image: 'work/innovativemultiplex.jpg', url: 'https://innovativemultiplex.com/',
+  },
+  {
+    title: 'Grafitec', kind: 'Website · Branding agency',
+    body: 'A bold, image-led website for a branding agency.',
+    image: 'work/grafitec.jpg', url: 'https://grafitec.in/',
+  },
+  {
+    title: 'Premium TV show', kind: 'Landing page · Through Grow Soccial',
+    body: 'A landing page to collect sign-ups for a premium TV show.',
+    media: 'site', note: 'Delivered in under two days',
+  },
 ]
 
 export const SERVICES = [
@@ -37,8 +48,22 @@ export const SERVICES = [
 ]
 
 export const QUOTES = [
-  { text: 'They asked better questions in the first call than our last agency did in a year.', name: 'Ananya R.', role: 'Founder, Kaveri Foods' },
-  { text: 'We change prices and photos ourselves now. Nothing waits on a developer.', name: 'Rahul M.', role: 'Operations, Halli Mart' },
+  {
+    text: 'One of our clients needed a landing page to collect data for a premium TV show. The client was satisfied with the work … and Manas was able to deliver the final version in less than 2 days.',
+    name: 'Grow Soccial', role: 'Digital marketing agency, Bengaluru',
+  },
+  {
+    text: 'We at Kala Studio hereby appreciate the prompt response to a problem related to the company website and domain. Manas was quick in understanding the problem and solved it within a couple of hours.',
+    name: 'Abhishek Narayanan', role: 'Kala Studio',
+  },
+  {
+    text: 'Mr. Manas’s approach to developing the Kyurio website was smooth, fast, and flexible. He was able to incorporate all the features we discussed and accommodate every customisation we requested, ensuring the website met our requirements perfectly.',
+    name: 'Kyurio', role: 'Website',
+  },
+  {
+    text: 'Mr. Manas Mahanand and his team developed our online store and launched it on 30th October, as promised. Throughout the project, Manas was readily available, quick to respond to our queries, and attentive to our requirements.',
+    name: 'Rama Rao', role: 'Online store',
+  },
 ]
 
 export const FACTS = [
@@ -54,15 +79,15 @@ export const STEPS = [
   { title: 'Measure', body: 'Report what changed. Repeat.', ongoing: true },
 ]
 
-export const FAQ = [
-  { q: 'How long does a project take?', a: 'Most websites and identities take four to eight weeks.' },
-  { q: 'Do we own what you build?', a: 'Yes. Code, designs and brand files live in your accounts.' },
-  { q: 'What does it cost?', a: 'After a first call, we send a fixed price for the first phase.' },
-]
-
 export const FOOTER_COLS = [
   { title: 'Studio', links: [['Work', '#work'], ['Services', '#services'], ['Process', '#process']] },
   { title: 'Follow', links: [['Instagram', '#'], ['LinkedIn', '#'], ['X', '#']] },
 ]
 
 export const EMAIL = 'hello@thenorthpillar.com'
+
+// WhatsApp number in international format, digits only (for example 919876543210).
+// The WhatsApp buttons stay hidden until this is set.
+export const WHATSAPP = ''
+export const whatsappLink = (text = 'Hi, I would like to talk about a project.') =>
+  `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
