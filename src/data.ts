@@ -67,7 +67,7 @@ export const QUOTES = [
   },
   {
     text: 'Mr. Manas Mahanand and his team developed our online store and launched it on 30th October, as promised. Throughout the project, Manas was readily available, quick to respond to our queries, and attentive to our requirements.',
-    name: 'Rama Rao', role: 'Online store',
+    name: 'Rama Rao', role: 'India Wins',
   },
 ]
 
