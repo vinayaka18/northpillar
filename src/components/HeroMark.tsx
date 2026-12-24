@@ -8,6 +8,10 @@ import { MARK } from '../logo'
  * The light only reacts while the cursor is within ACTIVE_RADIUS of the
  * mark. Outside that circle it eases back to an even glow from the centre.
  *
+ * On touch screens there is no cursor, so the light slowly circles the mark
+ * on its own, lighting one edge at a time. A finger on the logo pulls the
+ * light under it, and when the finger lifts the light carries on circling.
+ *
  * Layers, bottom to top:
  *   1. ambient halo: a faint, even white glow all round the mark
  *   2. directed light: a brighter halo + thin rim, masked by a radial
@@ -28,6 +32,10 @@ const REACH = 140 // how far from the centre the light may travel (SVG units)
 const R_FOCUS = 130 // light radius while following the cursor
 const R_REST = 300 // light radius at rest: wide enough to light every edge evenly
 const ACTIVE_RADIUS = 210 // cursor must be this close to the centre (SVG units, ≈ 1.75× the mark's half-width)
+const ORBIT_MS = 7000 // touch screens: one full circle of the light
+const ORBIT_RX = 115 // touch screens: the circle's size, wider than tall like the mark
+const ORBIT_RY = 62
+const R_ORBIT = 150 // touch screens: light radius while circling
 
 const JET = '#111111'
 const LIGHT = '#FFFFFF'
@@ -45,6 +53,7 @@ export function HeroMark() {
     if (!svg || !light || !ambient) return
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const touchScreen = window.matchMedia('(hover: none)').matches
 
     const cur = { x: CX, y: CY, r: R_REST }
     const tgt = { x: CX, y: CY, r: R_REST }
@@ -64,7 +73,7 @@ export function HeroMark() {
     if (reduce) { write(); return }
 
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return
+      if (e.pointerType === 'touch' && !touchScreen) return
       const ctm = svg.getScreenCTM()
       if (!ctm) return
       const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse())
@@ -80,10 +89,21 @@ export function HeroMark() {
       tgt.r = R_FOCUS + dist * 0.15
     }
     const onLeave = () => { inside = false }
+    const onLift = (e: PointerEvent) => { if (e.pointerType === 'touch') inside = false }
 
     const tick = () => {
-      if (!inside) { tgt.x = CX; tgt.y = CY; tgt.r = R_REST }
-      const ease = inside ? 0.12 : 0.04
+      if (!inside) {
+        if (touchScreen) {
+          // Circle the mark, starting from the top left
+          const a = (performance.now() / ORBIT_MS) * Math.PI * 2 + Math.PI * 1.15
+          tgt.x = CX + Math.cos(a) * ORBIT_RX
+          tgt.y = CY + Math.sin(a) * ORBIT_RY
+          tgt.r = R_ORBIT
+        } else {
+          tgt.x = CX; tgt.y = CY; tgt.r = R_REST
+        }
+      }
+      const ease = inside ? 0.12 : touchScreen ? 0.06 : 0.04
       cur.x += (tgt.x - cur.x) * ease
       cur.y += (tgt.y - cur.y) * ease
       cur.r += (tgt.r - cur.r) * ease
@@ -99,6 +119,9 @@ export function HeroMark() {
     io.observe(svg)
 
     window.addEventListener('pointermove', onMove, { passive: true })
+    window.addEventListener('pointerdown', onMove, { passive: true })
+    window.addEventListener('pointerup', onLift, { passive: true })
+    window.addEventListener('pointercancel', onLift, { passive: true })
     document.documentElement.addEventListener('pointerleave', onLeave)
     raf = requestAnimationFrame(tick)
 
@@ -106,6 +129,9 @@ export function HeroMark() {
       cancelAnimationFrame(raf)
       io.disconnect()
       window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerdown', onMove)
+      window.removeEventListener('pointerup', onLift)
+      window.removeEventListener('pointercancel', onLift)
       document.documentElement.removeEventListener('pointerleave', onLeave)
     }
   }, [])
