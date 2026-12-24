@@ -6,7 +6,7 @@ export const NAV = [
   { href: '#process', label: 'Process' },
 ]
 
-export const CLIENTS = ['Grow Soccial', 'Kala Studio', 'Kyurio', 'NKB Shot Fifty', 'Grafitec', 'Innovative Multiplex']
+export const CLIENTS = ['Grow Soccial', 'Kala Studio', 'Kyurio', 'NKB Shot Fifty', 'Grafitec', 'Innovative Multiplex', 'India Wins']
 
 export type Project = {
   title: string
@@ -38,6 +38,11 @@ export const PROJECTS: Project[] = [
     title: 'Premium TV show', kind: 'Landing page · Through Grow Soccial',
     body: 'A landing page to collect sign-ups for a premium TV show.',
     media: 'site', note: 'Delivered in under two days',
+  },
+  {
+    title: 'India Wins', kind: 'Online store · Defence merchandise',
+    body: 'An online store for defence decor and merchandise: Army, Navy and Air Force collections, calendars and pre-orders, with search and a cart.',
+    image: 'work/indiawins.jpg', url: 'https://indiawins.co.in/',
   },
 ]
 

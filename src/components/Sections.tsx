@@ -186,9 +186,9 @@ function Showcase() {
   )
 }
 
-function ProjectCard({ p, layout }: { p: Project; layout: 'wide' | 'tall' | 'row' }) {
+function ProjectCard({ p, layout, flip = false }: { p: Project; layout: 'wide' | 'tall' | 'row'; flip?: boolean }) {
   return (
-    <article className={`card card--${layout} reveal`}>
+    <article className={`card card--${layout}${flip ? ' card--flip' : ''} reveal`}>
       <div className="card__media">
         {p.image ? <img src={p.image} alt={`${p.title} website`} loading="lazy" /> : <Media kind={p.media ?? 'site'} />}
       </div>
@@ -212,15 +212,17 @@ function ProjectCard({ p, layout }: { p: Project; layout: 'wide' | 'tall' | 'row
 }
 
 export function Work() {
-  const [first, second, ...rest] = PROJECTS
+  const [first, second, third, fourth, ...more] = PROJECTS
   return (
     <Section id="work" num="01" label="Work" title="Selected work" lede="A few of the websites we have built for clients.">
       <div className="bento">
         <ProjectCard p={first} layout="wide" />
         <ProjectCard p={second} layout="tall" />
         <div className="bento__stack">
-          {rest.map((p) => <ProjectCard key={p.title} p={p} layout="row" />)}
+          <ProjectCard p={third} layout="row" />
+          <ProjectCard p={fourth} layout="row" />
         </div>
+        {more.map((p) => <ProjectCard key={p.title} p={p} layout="wide" flip />)}
       </div>
     </Section>
   )
