@@ -88,7 +88,6 @@ export const EMAIL = 'hello@thenorthpillar.com'
 
 // WhatsApp number in international format, digits only (for example 919876543210).
 // The WhatsApp buttons stay hidden when this is empty.
-// PLACEHOLDER: dummy number so the buttons show. Replace with the real number before launch.
-export const WHATSAPP = '910000000000'
+export const WHATSAPP = '917022288908'
 export const whatsappLink = (text = 'Hi, I would like to talk about a project.') =>
   `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
