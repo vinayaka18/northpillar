@@ -381,7 +381,7 @@ export function Contact() {
       {WHATSAPP && (
         <div className="contact__wa reveal">
           <a className="btn btn--wa" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon className="btn__wa" /> Chat on WhatsApp
+            <WhatsAppIcon className="btn__wa" /> Connect on WhatsApp
           </a>
         </div>
       )}
