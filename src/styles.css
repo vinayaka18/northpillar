@@ -518,7 +518,6 @@ a:hover .arrow--out { transform: translate(2px, -2px); }
   .mobile-menu.is-open { max-height: 380px; border-bottom: 1px solid var(--line); }
   .mobile-menu a { padding: 15px 0; border-top: 1px solid var(--line); font-size: 18px; color: var(--text-2); }
 
-  .hero__meta > span:first-child { display: none; }
 
   .bento, .quotes, .services { grid-template-columns: 1fr; }
   .card--row { grid-template-columns: 1fr; }

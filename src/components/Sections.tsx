@@ -112,7 +112,6 @@ export function Hero() {
   return (
     <section className="hero">
       <div className="hero__meta">
-        <span>12.97° N, 77.59° E</span>
         <span>Bengaluru · {time} IST</span>
         <span className="status"><i /> Taking on projects for 2027</span>
       </div>
