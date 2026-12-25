@@ -1,0 +1,72 @@
+# Build the site and upload it to the DigitalOcean server (thenorthpillar.com)
+# on every push to main. It can also be run by hand from the Actions tab.
+#
+# Secrets (repo Settings → Secrets and variables → Actions):
+#   DEPLOY_HOST         server address
+#   DEPLOY_SSH_KEY      private key for the "deploy" user on the server. That user
+#                       can only rsync into /var/www/thenorthpillar (rrsync), nothing else.
+#   DEPLOY_KNOWN_HOSTS  the server's SSH host key, so the upload only goes to our server
+name: Deploy to thenorthpillar.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push replaces a queued one
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    # Only the private repo holds the deploy secrets; copies of the repo skip this
+    if: github.repository == 'manasatnightowl/thenorthpillar'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Set up SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload to server
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            dist/ "deploy@${DEPLOY_HOST}:/"
+
+      - name: Check the live site
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://thenorthpillar.com/) && [ "$code" = 200 ] && { echo "Live: $code"; exit 0; }
+            sleep 5
+          done
+          echo "Site did not answer 200 (last: $code)"; exit 1
+
+      - name: Remove key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
