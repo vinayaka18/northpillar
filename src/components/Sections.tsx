@@ -343,11 +343,12 @@ export function Process() {
 const SERVICE_OPTIONS = ['Software', 'Branding', 'Marketing']
 
 /**
- * Contact form, handled by Netlify Forms. Netlify finds the form through the
- * hidden static copy in index.html (same name and fields); this one posts to it.
+ * Contact form. Posts to /api/contact, which nginx on the server forwards to the
+ * small mailer in server/contact.py; it emails the message through Google Workspace.
  */
 export function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [error, setError] = useState('')
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -359,15 +360,18 @@ export function Contact() {
       const services = data.getAll('services').join(', ')
       data.delete('services')
       data.set('services', services)
-      const res = await fetch('/', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
       })
-      if (!res.ok) throw new Error(String(res.status))
+      const reply = await res.json().catch(() => ({}))
+      if (!res.ok || !reply.ok) throw new Error(reply.error || '')
       form.reset()
       setStatus('sent')
-    } catch {
+    } catch (err) {
+      // Show the server's reason when it gives one (for example a mistyped email)
+      setError(err instanceof Error && err.message ? err.message : 'That did not send.')
       setStatus('error')
     }
   }
@@ -396,8 +400,7 @@ export function Contact() {
             <button type="button" className="link" onClick={() => setStatus('idle')}>Send another <Arrow /></button>
           </div>
         ) : (
-          <form className="form reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={submit}>
-            <input type="hidden" name="form-name" value="contact" />
+          <form className="form reveal" name="contact" method="POST" action="/api/contact" onSubmit={submit}>
             <p className="form__trap"><label>Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
 
             <div className="form__row">
@@ -438,7 +441,7 @@ export function Contact() {
                 {status === 'sending' ? 'Sending…' : 'Send'} <Star className="btn__star" />
               </button>
               {status === 'error' && (
-                <p className="form__error" role="alert">That did not send. Please try again, or email {EMAIL}.</p>
+                <p className="form__error" role="alert">{error} Please try again, or email {EMAIL}.</p>
               )}
             </div>
           </form>

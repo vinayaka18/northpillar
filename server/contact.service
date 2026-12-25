@@ -1,0 +1,27 @@
+# systemd unit for the contact form mailer.
+# Install: copy to /etc/systemd/system/thenorthpillar-contact.service
+[Unit]
+Description=The North Pillar contact form mailer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/thenorthpillar/contact.py
+EnvironmentFile=-/etc/thenorthpillar/mail.env
+DynamicUser=yes
+Restart=on-failure
+RestartSec=3
+# Lock it down: it only needs to listen locally and reach Google's SMTP server
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

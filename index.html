@@ -13,11 +13,6 @@
 </head>
 <body>
   <div id="root"></div>
-  <!-- Static copy of the contact form so Netlify Forms can detect it at deploy time. Hidden; the React form posts to it. -->
-  <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
-    <input type="text" name="name"><input type="email" name="email"><input type="text" name="company">
-    <input type="text" name="services"><textarea name="message"></textarea><input name="bot-field">
-  </form>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
