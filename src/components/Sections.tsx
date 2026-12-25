@@ -393,7 +393,7 @@ export function Contact() {
           <div className="form form--done reveal is-in" role="status">
             <Star className="form__star" />
             <h3>Thank you.</h3>
-            <p>We will be in touch within two working days.</p>
+            <p>We will be in touch within one working day.</p>
             <button type="button" className="link" onClick={() => setStatus('idle')}>Send another <Arrow /></button>
           </div>
         ) : (
@@ -461,7 +461,9 @@ export function Footer() {
           {FOOTER_COLS.map((c) => (
             <div key={c.title}>
               <h4>{c.title}</h4>
-              {c.links.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
+              {c.links.map(([label, href]) => (
+                <a key={label} href={href} {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{label}</a>
+              ))}
             </div>
           ))}
         </div>

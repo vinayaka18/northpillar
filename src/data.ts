@@ -67,7 +67,7 @@ export const QUOTES = [
 ]
 
 export const FACTS = [
-  ['Reply', 'Within two working days'],
+  ['Reply', 'Within one working day'],
   ['Studio', 'Bengaluru, India'],
   ['Languages', 'English, Kannada, Hindi'],
 ]
@@ -81,7 +81,14 @@ export const STEPS = [
 
 export const FOOTER_COLS = [
   { title: 'Studio', links: [['Work', '#work'], ['Services', '#services'], ['Process', '#process']] },
-  { title: 'Follow', links: [['Instagram', '#'], ['LinkedIn', '#'], ['X', '#']] },
+  {
+    title: 'Follow',
+    links: [
+      ['Instagram', 'https://www.instagram.com/thenorthpillar/'],
+      ['LinkedIn', 'https://www.linkedin.com/company/144285938'],
+      ['X', 'https://x.com/thenorthpillar'],
+    ],
+  },
 ]
 
 export const EMAIL = 'hello@thenorthpillar.com'
