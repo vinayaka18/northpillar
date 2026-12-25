@@ -91,7 +91,7 @@ export const FOOTER_COLS = [
   },
 ]
 
-export const EMAIL = 'hello@thenorthpillar.com'
+export const EMAIL = 'social@thenorthpillar.com'
 
 // Web3Forms access key for the contact form (web3forms.com). Messages go to the
 // email address the key was created for. This key is meant to be public.
