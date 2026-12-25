@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  CLIENTS, EMAIL, FACTS, FOOTER_COLS, NAV, PROJECTS, QUOTES, SERVICES, STEPS, WHATSAPP, whatsappLink, type Project,
+  CLIENTS, EMAIL, FACTS, FOOTER_COLS, NAV, PROJECTS, QUOTES, SERVICES, STEPS, WEB3FORMS_KEY, WHATSAPP, whatsappLink, type Project,
 } from '../data'
 import { HeroMark } from './HeroMark'
 import { Mark, Wordmark } from './Logo'
@@ -343,8 +343,9 @@ export function Process() {
 const SERVICE_OPTIONS = ['Software', 'Branding', 'Marketing']
 
 /**
- * Contact form. Posts to /api/contact, which nginx on the server forwards to the
- * small mailer in server/contact.py; it emails the message through Google Workspace.
+ * Contact form, delivered by Web3Forms (web3forms.com), which emails each
+ * message to the address the access key was made for. The visitor's email is
+ * set as Reply-To, so replying in the inbox answers them directly.
  */
 export function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -356,21 +357,29 @@ export function Contact() {
     setStatus('sending')
     try {
       const data = new FormData(form)
-      // Several checkboxes share one name; send them as one readable line
-      const services = data.getAll('services').join(', ')
-      data.delete('services')
-      data.set('services', services)
-      const res = await fetch('/api/contact', {
+      const name = String(data.get('name') ?? '').trim()
+      const company = String(data.get('company') ?? '').trim()
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `New enquiry from ${name}${company ? ` (${company})` : ''}`,
+          from_name: 'The North Pillar website',
+          name,
+          email: data.get('email'),
+          company: company || '-',
+          // Several checkboxes share one name; send them as one readable line
+          services: data.getAll('services').join(', ') || '-',
+          message: data.get('message'),
+          botcheck: data.get('botcheck') ? true : '', // hidden field: only bots fill it in
+        }),
       })
       const reply = await res.json().catch(() => ({}))
-      if (!res.ok || !reply.ok) throw new Error(reply.error || '')
+      if (!res.ok || !reply.success) throw new Error('')
       form.reset()
       setStatus('sent')
     } catch (err) {
-      // Show the server's reason when it gives one (for example a mistyped email)
       setError(err instanceof Error && err.message ? err.message : 'That did not send.')
       setStatus('error')
     }
@@ -400,8 +409,8 @@ export function Contact() {
             <button type="button" className="link" onClick={() => setStatus('idle')}>Send another <Arrow /></button>
           </div>
         ) : (
-          <form className="form reveal" name="contact" method="POST" action="/api/contact" onSubmit={submit}>
-            <p className="form__trap"><label>Leave this empty <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
+          <form className="form reveal" name="contact" method="POST" onSubmit={submit}>
+            <p className="form__trap"><label>Leave this empty <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" /></label></p>
 
             <div className="form__row">
               <label className="field">
