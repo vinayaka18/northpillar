@@ -95,7 +95,7 @@ export const EMAIL = 'hello@thenorthpillar.com'
 
 // Web3Forms access key for the contact form (web3forms.com). Messages go to the
 // email address the key was created for. This key is meant to be public.
-export const WEB3FORMS_KEY = ''
+export const WEB3FORMS_KEY = 'e6f99104-a256-4d0d-8f47-46ba5c97f2e5'
 
 // WhatsApp number in international format, digits only (for example 919876543210).
 // The WhatsApp buttons stay hidden when this is empty.

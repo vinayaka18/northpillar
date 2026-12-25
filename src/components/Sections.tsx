@@ -359,28 +359,29 @@ export function Contact() {
       const data = new FormData(form)
       const name = String(data.get('name') ?? '').trim()
       const company = String(data.get('company') ?? '').trim()
+      // Sent as a plain form (not JSON), so the browser needs no extra preflight request
+      const body = new FormData()
+      body.set('access_key', WEB3FORMS_KEY)
+      body.set('subject', `New enquiry from ${name}${company ? ` (${company})` : ''}`)
+      body.set('from_name', 'The North Pillar website')
+      body.set('name', name)
+      body.set('email', String(data.get('email') ?? ''))
+      body.set('company', company || '-')
+      // Several checkboxes share one name; send them as one readable line
+      body.set('services', data.getAll('services').join(', ') || '-')
+      body.set('message', String(data.get('message') ?? ''))
+      if (data.get('botcheck')) body.set('botcheck', 'true') // hidden field: only bots tick it
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `New enquiry from ${name}${company ? ` (${company})` : ''}`,
-          from_name: 'The North Pillar website',
-          name,
-          email: data.get('email'),
-          company: company || '-',
-          // Several checkboxes share one name; send them as one readable line
-          services: data.getAll('services').join(', ') || '-',
-          message: data.get('message'),
-          botcheck: data.get('botcheck') ? true : '', // hidden field: only bots fill it in
-        }),
+        headers: { Accept: 'application/json' },
+        body,
       })
       const reply = await res.json().catch(() => ({}))
       if (!res.ok || !reply.success) throw new Error('')
       form.reset()
       setStatus('sent')
-    } catch (err) {
-      setError(err instanceof Error && err.message ? err.message : 'That did not send.')
+    } catch {
+      setError('That did not send.')
       setStatus('error')
     }
   }
